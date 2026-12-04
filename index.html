@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>큐비아 어린이 신문</title>
+<style>
+  :root { --navy:#16305B; --blue:#2B6CB0; --gold:#C77B1A; --tint:#EEF4FB; --line:#C5D3E6; --ink:#1d2433; --mute:#5d6b82; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; font-size:16px; line-height:1.7; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; cursor:pointer; }
+  .serif { font-family:'Noto Serif KR','Nanum Myeongjo','Batang',serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 18px; }
+  .top { border-bottom:1px solid var(--line); font-size:13px; color:var(--mute); }
+  .top .wrap { display:flex; justify-content:space-between; align-items:center; height:34px; }
+  .top a:hover { color:var(--navy); text-decoration:underline; }
+  .mast { text-align:center; padding:20px 0 12px; border-bottom:3px double var(--navy); }
+  .mast h1 { margin:0; font-size:clamp(28px,6vw,44px); letter-spacing:4px; color:var(--navy); font-weight:700; cursor:pointer; }
+  .mast .sub { font-size:13px; color:var(--mute); margin-top:4px; }
+  .nav { position:sticky; top:0; background:#fff; z-index:5; border-bottom:1px solid var(--line); }
+  .nav .wrap { display:flex; gap:2px; overflow-x:auto; align-items:center; white-space:nowrap; }
+  .nav a { padding:11px 12px; font-size:15px; font-weight:700; color:var(--navy); border-bottom:3px solid transparent; }
+  .nav a:hover, .nav a.on { border-bottom-color:var(--gold); }
+  .nav .ed { margin-left:auto; padding-left:12px; }
+  select, input[type=text], input[type=email], input[type=password], input[type=url], textarea { font:inherit; font-size:15px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); width:100%; }
+  .nav select { width:auto; padding:5px 8px; font-size:14px; }
+  main { padding:22px 0 40px; min-height:60vh; }
+  .secttl { display:flex; align-items:baseline; justify-content:space-between; border-bottom:2px solid var(--navy); margin:28px 0 14px; padding-bottom:6px; }
+  .secttl h2 { margin:0; font-size:20px; color:var(--navy); }
+  .secttl a { font-size:13px; color:var(--blue); }
+  .noimg { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--tint); color:var(--blue); }
+  .noimg svg { width:34%; max-width:64px; opacity:.7; }
+  .ph { position:relative; background:var(--tint); overflow:hidden; border-radius:6px; }
+  .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--navy); border-radius:3px; padding:0 7px; line-height:20px; }
+  .tag.v { background:var(--gold); }
+  .tag.ai { background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  .lead { display:grid; grid-template-columns:1.7fr 1fr; gap:26px; }
+  .lead .big .ph { aspect-ratio:16/10; }
+  .lead .big h2 { font-size:clamp(24px,4vw,32px); line-height:1.35; margin:14px 0 8px; color:var(--navy); }
+  .lead .big p { margin:0; color:var(--mute); font-size:16px; }
+  .meta { font-size:13px; color:var(--mute); margin-top:8px; }
+  .side h3 { margin:0 0 6px; font-size:16px; color:var(--gold); border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .side .it { display:grid; grid-template-columns:1fr 84px; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); }
+  .side .it .ph { aspect-ratio:1/1; }
+  .side .it b { font-size:15.5px; line-height:1.45; font-weight:700; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card .ph { aspect-ratio:16/10; }
+  .card h3 { margin:10px 0 4px; font-size:17px; line-height:1.45; }
+  .card:hover h3, .it:hover b, .big:hover h2 { text-decoration:underline; }
+  .vstrip { background:var(--tint); border-radius:10px; padding:14px 16px 18px; margin-top:30px; }
+  .rep { display:flex; flex-wrap:wrap; gap:8px; }
+  .rep span { border:1px solid var(--line); border-radius:20px; padding:2px 12px; font-size:14px; color:var(--navy); }
+  .empty { text-align:center; color:var(--mute); padding:60px 10px; border:1px dashed var(--line); border-radius:10px; }
+  footer { background:var(--navy); color:#dfe8f5; font-size:13px; padding:22px 0; }
+  footer .wrap { line-height:1.8; }
+  footer a { text-decoration:underline; }
+  .crumb { font-size:13px; color:var(--mute); }
+  .crumb a { color:var(--blue); }
+  .art { max-width:760px; margin:0 auto; }
+  .art h1 { font-size:clamp(26px,5vw,36px); line-height:1.35; margin:10px 0 8px; color:var(--navy); }
+  .art .st { font-size:18px; color:var(--mute); margin:0 0 14px; }
+  .byl { font-size:14px; color:var(--mute); padding:8px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  figure { margin:18px 0; }
+  figure .ph { aspect-ratio:16/10; cursor:default; }
+  figure.vid .ph { cursor:pointer; }
+  .play { position:absolute; left:50%; top:50%; width:68px; height:68px; margin:-34px 0 0 -34px; border-radius:50%; background:rgba(22,48,91,.85); display:flex; align-items:center; justify-content:center; }
+  .play::after { content:''; border-left:22px solid #fff; border-top:13px solid transparent; border-bottom:13px solid transparent; margin-left:6px; }
+  .ph .tg { position:absolute; left:10px; top:10px; display:flex; gap:6px; }
+  figcaption { font-size:13.5px; color:var(--mute); margin-top:6px; }
+  .player { position:relative; aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; }
+  .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .txt p { font-size:17.5px; line-height:1.95; margin:0 0 16px; word-break:keep-all; }
+  .txt h3 { font-size:21px; color:var(--navy); margin:30px 0 10px; line-height:1.4; border-left:4px solid var(--gold); padding-left:10px; }
+  .txt blockquote { margin:18px 0; padding:12px 18px; background:var(--tint); border-left:4px solid var(--navy); border-radius:0 8px 8px 0; font-size:17px; line-height:1.9; }
+  .txt .tbw { overflow-x:auto; margin:14px 0 20px; }
+  .txt table { font-size:15px; min-width:420px; }
+  .txt td, .txt th { vertical-align:top; line-height:1.6; }
+  .endby { border-top:2px solid var(--navy); margin-top:26px; padding-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; }
+  .endby b { font-size:17px; color:var(--navy); }
+  .btn { border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:6px; padding:7px 14px; font-weight:700; font-size:14px; }
+  .btn:hover { background:var(--tint); }
+  .btn.pri { background:var(--navy); color:#fff; }
+  .btn.pri:hover { filter:brightness(1.15); }
+  .btn.dng { border-color:#b3261e; color:#b3261e; }
+  .pn { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
+  .pn a { border:1px solid var(--line); border-radius:8px; padding:10px 14px; font-size:14px; color:var(--mute); }
+  .pn a b { display:block; color:var(--navy); font-size:15px; line-height:1.45; }
+  .pn a:last-child { text-align:right; }
+  .rel { margin-top:34px; }
+  #toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:var(--navy); color:#fff; padding:10px 20px; border-radius:24px; font-size:14px; z-index:20; }
+  .ed-h { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .ed-h h2 { margin:0; font-size:24px; color:var(--navy); }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:8px 10px; font-weight:700; }
+  td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .stt { font-size:12px; font-weight:700; padding:1px 8px; border-radius:10px; }
+  .stt.on { background:var(--gold); color:#fff; } .stt.off { background:var(--tint); color:var(--blue); }
+  .box { border:1px solid var(--line); border-radius:10px; padding:16px 18px; background:#fff; }
+  .frm label.l { display:block; font-weight:700; color:var(--navy); margin:14px 0 4px; font-size:14.5px; }
+  .frm .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .frm .hint { font-size:13px; color:var(--mute); margin-top:3px; }
+  .frm textarea { min-height:240px; line-height:1.8; }
+  .chk { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .chk label { display:flex; align-items:center; gap:6px; font-size:15px; }
+  .chk input { width:18px; height:18px; }
+  .imgbox { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; }
+  .imgbox .ph { width:240px; aspect-ratio:16/10; flex:none; }
+  .msg { color:#b3261e; font-size:14px; min-height:20px; margin-top:8px; }
+  .login { max-width:420px; margin:30px auto; }
+  .acts { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .note { background:var(--tint); border-radius:8px; padding:10px 14px; font-size:14px; color:var(--navy); margin-bottom:14px; }
+  @media (max-width:760px) {
+    .lead { grid-template-columns:1fr; }
+    .cards { grid-template-columns:1fr 1fr; gap:14px; }
+    .frm .row { grid-template-columns:1fr; }
+    .imgbox .ph { width:100%; }
+  }
+  @media (max-width:480px) { .cards { grid-template-columns:1fr; } .pn { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="today"></span><span><a href="#/edit">편집실</a></span></div></div>
+<header class="mast"><h1 class="serif" id="logo">큐비아 어린이 신문</h1><div class="sub">AI와 함께하는 나의 하루 · 큐비아 탐구학원 어린이 기자단</div></header>
+<nav class="nav"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap">
+  <div><b>큐비아 어린이 신문</b> · 큐비아 탐구학원 어린이 기자단이 직접 쓰고 만듭니다.</div>
+  <div>기사의 이미지는 학생이 AI로 만든 그림입니다. 기사 내용은 학생의 조사와 생각을 담은 글입니다.</div>
+  <div>ⓒ 큐비아 탐구학원 · quvia-lab.com</div>
+</div></footer>
+<div id="toast" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 설정 ===== */
+  var CONFIG = {
+    firebase: { apiKey: 'AIzaSyCu3LVdeQbdxSL1mq3NM_DUpuMe9wRv-1Q', projectId: 'quvia-lab', firestoreHost: '', authHost: '' },
+    collection: 'quvia_news',
+    defaultEdition: '2026년 12월 호'
+  };
+  var SECTIONS = ['집', '학교 · 공부', '길 · 교통', '건강', '먹거리', '놀이 · 취미', '안전', '환경', '마음 · 관계', '반려동물 · 식물', '기자 수첩'];
+  var ONLINE = !!(CONFIG.firebase.apiKey && CONFIG.firebase.projectId);
+  var FS = CONFIG.firebase.firestoreHost || 'https://firestore.googleapis.com';
+  var AUTH = CONFIG.firebase.authHost || 'https://identitytoolkit.googleapis.com';
+  var KEY = encodeURIComponent(CONFIG.firebase.apiKey);
+  var BASE = FS + '/v1/projects/' + CONFIG.firebase.projectId + '/databases/(default)/documents';
+  var LIST_FIELDS = ['title', 'subtitle', 'section', 'reporter', 'grade', 'video', 'ai', 'edition', 'published', 'createdAt', 'updatedAt', 'thumb', 'top'];
+
+  /* ===== 도구 ===== */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(m) { var t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2200); }
+  function fmt(iso) { var d = new Date(iso); if (isNaN(d)) return ''; return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
+  function okImg(s) { return typeof s === 'string' && s.length < 900000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s); }
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 16h10"/></svg>';
+  function embedSrc(u) {
+    try {
+      var x = new URL(u); if (x.protocol !== 'https:') return '';
+      var h = x.hostname.replace(/^www\.|^m\./, ''), id = '';
+      if (h === 'youtu.be') id = x.pathname.slice(1);
+      else if (h === 'youtube.com') id = x.pathname.indexOf('/embed/') === 0 || x.pathname.indexOf('/shorts/') === 0 ? x.pathname.split('/')[2] : x.searchParams.get('v');
+      if (h === 'youtu.be' || h === 'youtube.com') return /^[A-Za-z0-9_-]{6,20}$/.test(id || '') ? 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0' : '';
+      if (h === 'drive.google.com') { var m = x.pathname.match(/\/file\/d\/([A-Za-z0-9_-]{10,})/); id = m ? m[1] : x.searchParams.get('id'); return /^[A-Za-z0-9_-]{10,}$/.test(id || '') ? 'https://drive.google.com/file/d/' + id + '/preview' : ''; }
+      return '';
+    } catch (e) { return ''; }
+  }
+  function safeUrl(u) { try { var x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } }
+
+  /* ===== Firestore REST ===== */
+  var admin = null;
+  try { admin = JSON.parse(sessionStorage.getItem('quvia-news-admin') || 'null'); if (admin && Date.now() > admin.exp) admin = null; } catch (e) {}
+  function toFields(o) { var f = {}; Object.keys(o).forEach(function (k) { var v = o[k]; f[k] = typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v == null ? '' : v) }; }); return f; }
+  function fromDoc(d) {
+    var o = { id: decodeURIComponent(d.name.split('/').pop()) }, f = d.fields || {};
+    Object.keys(f).forEach(function (k) { o[k] = f[k].stringValue !== undefined ? f[k].stringValue : (f[k].booleanValue !== undefined ? f[k].booleanValue : ''); });
+    return o;
+  }
+  async function api(url, opt, needAdmin) {
+    opt = opt || {}; opt.headers = opt.headers || {};
+    if (needAdmin) { if (!admin) throw new Error('auth'); opt.headers.Authorization = 'Bearer ' + admin.token; }
+    var r = await fetch(url, opt);
+    if (r.status === 401 || (r.status === 403 && needAdmin)) { if (needAdmin) { admin = null; try { sessionStorage.removeItem('quvia-news-admin'); } catch (e) {} } throw new Error(needAdmin ? 'auth' : 'rules'); }
+    if (r.status === 403) throw new Error('rules');
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.status === 204 ? {} : r.json();
+  }
+  async function query(onlyPublished) {
+    var sq = { from: [{ collectionId: CONFIG.collection }], select: { fields: LIST_FIELDS.map(function (p) { return { fieldPath: p }; }) } };
+    if (onlyPublished) sq.where = { fieldFilter: { field: { fieldPath: 'published' }, op: 'EQUAL', value: { booleanValue: true } } };
+    var res = await api(BASE + ':runQuery?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: sq }) }, !onlyPublished);
+    return (res || []).filter(function (x) { return x.document; }).map(function (x) { return fromDoc(x.document); });
+  }
+  async function getDoc(id, asAdmin) { var d = await api(BASE + '/' + CONFIG.collection + '/' + encodeURIComponent(id) + '?key=' + KEY, {}, asAdmin); return d ? fromDoc(d) : null; }
+  async function saveDoc(id, o) { return api(BASE + '/' + CONFIG.collection + '/' + encodeURIComponent(id) + '?key=' + KEY, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: toFields(o) }) }, true); }
+  async function delDoc(id) { return api(BASE + '/' + CONFIG.collection + '/' + encodeURIComponent(id) + '?key=' + KEY, { method: 'DELETE' }, true); }
+  async function signIn(email, pw) {
+    var r = await fetch(AUTH + '/v1/accounts:signInWithPassword?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pw, returnSecureToken: true }) });
+    if (!r.ok) throw new Error('login');
+    var j = await r.json(); admin = { token: j.idToken, exp: Date.now() + (parseInt(j.expiresIn || '3600', 10) - 120) * 1000 };
+    try { sessionStorage.setItem('quvia-news-admin', JSON.stringify(admin)); } catch (e) {}
+  }
+
+  /* ===== 샘플(서버 미연결 시 · 편집실의 [샘플 넣기]) ===== */
+  var SAMPLES = [
+    { section: '집', title: '로봇청소기, 우리집 바닥 지도를 그린다', subtitle: '집 구조를 스스로 익혀 청소하는 AI의 비밀을 취재했습니다.', reporter: '김○○', grade: '5학년', video: '', top: true,
+      body: '로봇청소기는 센서로 벽과 가구를 찾아 집 안의 지도를 만듭니다. 한 번 지나간 길은 기억해서 다음에는 더 빨리 청소합니다.\n\n기자가 직접 써 보니 의자 다리 사이는 아직 어려워했습니다. 그래도 거실 한 바퀴를 8분 만에 끝냈습니다.\n\n편리한 점은 청소 시간을 아낄 수 있다는 것입니다. 앞으로는 양말도 알아보고 피해 가면 좋겠습니다.' },
+    { section: '학교 · 공부', title: '숙제 도우미 AI, 정답보다 힌트를 먼저 준다', subtitle: 'AI에게 물어볼 때 지켜야 할 점을 친구들에게 알립니다.', reporter: '박○○', grade: '6학년', video: '',
+      body: 'AI에게 수학 문제를 물었더니 정답 대신 풀이의 첫 단계를 알려 주었습니다. 스스로 생각할 기회를 주는 방식이었습니다.\n\n다만 AI의 설명이 늘 맞는 것은 아니었습니다. 기자는 교과서와 비교해 두 군데를 고쳤습니다.\n\n결론은 AI가 선생님이 아니라 조수라는 점입니다. 확인은 내 몫입니다.' },
+    { section: '안전', title: '횡단보도 AI 신호등, 우리 동네에도 필요할까', subtitle: '어린이 보호구역에서 쓰이는 AI 안전 장치를 살펴봤습니다.', reporter: '이○○', grade: '4학년', video: '',
+      body: '카메라가 사람과 차를 구분해 신호 시간을 조절하는 장치가 있습니다. 걸음이 느린 어린이가 건너면 초록불이 길어집니다.\n\n기자가 학교 앞을 관찰한 결과 아침 8시 30분에 가장 붐볐습니다. 이 시간에 특히 필요한 장치입니다.\n\n우리 동네에 추가하면 좋을 곳도 직접 찾아 적었습니다.' },
+    { section: '놀이 · 취미', title: 'AI 추천 영상, 나를 너무 잘 안다고?', subtitle: '추천 알고리즘이 내 취향을 어떻게 알아내는지 실험했습니다.', reporter: '최○○', grade: '5학년', video: '',
+      body: '같은 영상을 세 번 보자 비슷한 영상이 화면 가득 나왔습니다. AI가 내 시청 기록을 보고 고른 결과입니다.\n\n편리하지만 같은 것만 계속 보게 될 수 있습니다. 기자는 일부러 다른 주제를 눌러 보았습니다.\n\n친구들에게 알립니다. 추천이 전부는 아닙니다.' }
+  ];
+  function sampleNews() {
+    var now = new Date().toISOString();
+    return SAMPLES.map(function (s, i) { return Object.assign({ id: 'sample' + i, ai: true, edition: CONFIG.defaultEdition, published: true, createdAt: new Date(Date.now() - i * 3600000).toISOString(), updatedAt: now, thumb: '', img: '', caption: '' }, s); });
+  }
+
+  /* ===== 상태 ===== */
+  var current = null, news = [], loaded = false, loadErr = '', edition = '';
+  function sortNews(a) { return a.slice().sort(function (x, y) { return (y.top === true) - (x.top === true) || (y.createdAt || '').localeCompare(x.createdAt || ''); }); }
+  async function load(force) {
+    if (loaded && !force) return;
+    loadErr = '';
+    if (!ONLINE) { news = sampleNews(); loaded = true; return; }
+    try { news = await query(true); loaded = true; }
+    catch (e) { loadErr = e.message === 'rules' ? 'rules' : 'net'; news = []; }
+  }
+  function editions() { var s = {}; news.forEach(function (a) { if (a.edition) s[a.edition] = (s[a.edition] || '') < (a.createdAt || '') ? (a.createdAt || '') : s[a.edition]; }); return Object.keys(s).sort(function (a, b) { return s[b].localeCompare(s[a]); }); }
+  function inEd() { return sortNews(news.filter(function (a) { return !edition || a.edition === edition; })); }
+
+  /* ===== 화면 조각 ===== */
+  function thumb(a) { return '<div class="ph">' + (okImg(a.thumb) ? '<img src="' + a.thumb + '" alt="">' : '<div class="noimg">' + ICON + '</div>') + '</div>'; }
+  function tags(a) { return (a.video ? '<span class="tag v">영상</span>' : ''); }
+  function href(a) { return '#/a/' + encodeURIComponent(a.id); }
+  function byline(a) { return esc(a.reporter) + ' 기자' + (a.grade ? ' (' + esc(a.grade) + ')' : ''); }
+  function card(a) { return '<a class="card" href="' + href(a) + '">' + thumb(a) + '<h3 class="serif">' + esc(a.title) + '</h3><div class="meta">' + byline(a) + ' · ' + fmt(a.createdAt) + ' ' + tags(a) + '</div></a>'; }
+
+  function drawNav(cur) {
+    var h = '<a href="#/" class="' + (cur === '' ? 'on' : '') + '">전체</a>';
+    SECTIONS.forEach(function (s) { if (news.some(function (a) { return a.section === s; })) h += '<a href="#/s/' + encodeURIComponent(s) + '" class="' + (cur === s ? 'on' : '') + '">' + esc(s) + '</a>'; });
+    var eds = editions();
+    if (eds.length > 1) h += '<span class="ed"><select id="edSel" aria-label="호 선택">' + eds.map(function (e) { return '<option' + (e === edition ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('') + '</select></span>';
+    $('#nav').innerHTML = h;
+    var sel = $('#edSel'); if (sel) sel.onchange = function () { edition = sel.value; route(); };
+  }
+  function problem() {
+    if (loadErr === 'rules') return '<div class="empty">기사를 불러올 수 없어요.<br>관리자: Firestore 규칙에 <b>quvia_news</b> 블록이 게시됐는지 확인해 주세요.</div>';
+    if (loadErr) return '<div class="empty">인터넷 연결을 확인하고 다시 열어 주세요.</div>';
+    return '';
+  }
+
+  function viewHome() {
+    drawNav('');
+    var list = inEd(), p = problem();
+    if (p) return p;
+    if (!list.length) return '<div class="empty">아직 실린 기사가 없어요.<br>어린이 기자단이 열심히 취재하고 있어요!</div>';
+    var top = list[0], rest = list.slice(1), h = '<section class="lead"><a class="big" href="' + href(top) + '">' + thumb(top) + '<h2 class="serif">' + esc(top.title) + '</h2><p>' + esc(top.subtitle) + '</p><div class="meta"><span class="tag">' + esc(top.section) + '</span> ' + byline(top) + ' · ' + fmt(top.createdAt) + ' ' + tags(top) + '</div></a>';
+    h += '<aside class="side"><h3>주요 기사</h3>' + rest.slice(0, 4).map(function (a) { return '<a class="it" href="' + href(a) + '"><div><b class="serif">' + esc(a.title) + '</b><div class="meta">' + esc(a.section) + ' · ' + byline(a) + '</div></div>' + thumb(a) + '</a>'; }).join('') + (rest.length ? '' : '<div class="meta" style="padding:12px 0">다음 기사를 기다려 주세요.</div>') + '</aside></section>';
+    SECTIONS.forEach(function (s) {
+      var xs = list.filter(function (a) { return a.section === s; });
+      if (xs.length) h += '<div class="secttl"><h2 class="serif">' + esc(s) + '</h2><a href="#/s/' + encodeURIComponent(s) + '">더보기 ›</a></div><div class="cards">' + xs.slice(0, 3).map(card).join('') + '</div>';
+    });
+    var vs = list.filter(function (a) { return a.video; });
+    if (vs.length) h += '<div class="vstrip"><div class="secttl" style="margin-top:0"><h2 class="serif">영상으로 보는 기사</h2></div><div class="cards">' + vs.slice(0, 3).map(card).join('') + '</div></div>';
+    var names = {}; list.forEach(function (a) { names[a.reporter + (a.grade ? ' (' + a.grade + ')' : '')] = 1; });
+    h += '<div class="secttl"><h2 class="serif">이번 호 어린이 기자단</h2></div><div class="rep">' + Object.keys(names).map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div>';
+    return h;
+  }
+  function viewSection(s) {
+    drawNav(s);
+    var list = inEd().filter(function (a) { return a.section === s; });
+    return '<div class="crumb"><a href="#/">홈</a> › ' + esc(s) + '</div><div class="secttl"><h2 class="serif">' + esc(s) + '</h2></div>' + (list.length ? '<div class="cards">' + list.map(card).join('') + '</div>' : '<div class="empty">이 분야의 기사가 아직 없어요.</div>');
+  }
+  function bodyHTML(t) {
+    return String(t || '').split(/\n\s*\n/).map(function (b) {
+      b = b.trim(); if (!b) return '';
+      var ls = b.split('\n').map(function (l) { return l.trim(); });
+      if (/^##\s/.test(ls[0])) { return '<h3 class="serif">' + esc(ls[0].replace(/^##\s*/, '')) + '</h3>' + (ls.length > 1 ? '<p>' + esc(ls.slice(1).join('\n')).replace(/\n/g, '<br>') + '</p>' : ''); }
+      if (ls.every(function (l) { return l.charAt(0) === '|'; })) {
+        var rows = ls.map(function (l) { return l.replace(/^\||\|$/g, '').split('|').map(function (c) { return esc(c.trim()); }); });
+        return '<div class="tbw"><table><thead><tr>' + rows[0].map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      }
+      if (ls[0].charAt(0) === '>') return '<blockquote class="serif">' + esc(ls.map(function (l) { return l.replace(/^>\s?/, ''); }).join('\n')).replace(/\n/g, '<br>') + '</blockquote>';
+      return '<p>' + esc(ls.join('\n')).replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+  function articleHTML(a, preview) {
+    var big = okImg(a.img) ? a.img : '', vid = a.video ? (embedSrc(a.video) ? 'emb' : (safeUrl(a.video) ? 'link' : '')) : '';
+    var h = '<article class="art"><div class="crumb"><a href="#/">홈</a> › <a href="#/s/' + encodeURIComponent(a.section) + '">' + esc(a.section) + '</a></div><h1 class="serif">' + esc(a.title) + '</h1>' + (a.subtitle ? '<p class="st serif">' + esc(a.subtitle) + '</p>' : '') +
+      '<div class="byl"><span>' + byline(a) + '</span><span>' + (a.edition ? esc(a.edition) + ' · ' : '') + fmt(a.createdAt || new Date().toISOString()) + '</span></div>';
+    h += '<figure class="' + (vid ? 'vid' : '') + '" id="fig"><div class="ph"' + (vid ? ' data-vid="1" role="button" tabindex="0" aria-label="사진을 누르면 영상 보기"' : '') + '>' + (big ? '<img src="' + big + '" alt="' + esc(a.caption) + '">' : '<div class="noimg">' + ICON + '</div>') +
+      '<div class="tg">' + (a.ai ? '<span class="tag ai">AI가 만든 이미지</span>' : '') + (vid ? '<span class="tag v">사진을 누르면 영상</span>' : '') + '</div>' + (vid ? '<span class="play"></span>' : '') + '</div>' + (a.caption ? '<figcaption>' + esc(a.caption) + '</figcaption>' : '') + '</figure>';
+    h += '<div class="txt">' + bodyHTML(a.body) + '</div>';
+    h += '<div class="endby"><b class="serif">' + byline(a) + '</b><span><button class="btn" id="share" type="button">기사 주소 복사</button></span></div>';
+    return h + '</article>';
+  }
+  async function viewArticle(id) {
+    var a = news.filter(function (x) { return x.id === id; })[0];
+    if (ONLINE) { try { var full = await getDoc(id, !!admin && !a); if (full && (full.published || admin)) a = full; else if (!a) a = null; } catch (e) { if (!a) return problem() || '<div class="empty">기사를 불러오지 못했어요.</div>'; } }
+    if (!a) { drawNav(''); return '<div class="empty">기사를 찾을 수 없어요.<br><a href="#/" style="color:var(--blue);text-decoration:underline">첫 화면으로</a></div>'; }
+    current = a; drawNav(a.section);
+    var list = inEd().length ? inEd() : sortNews(news), i = list.map(function (x) { return x.id; }).indexOf(a.id), h = articleHTML(a);
+    var rel = list.filter(function (x) { return x.section === a.section && x.id !== a.id; }).slice(0, 3);
+    if (rel.length) h += '<div class="rel art" style="max-width:none"><div class="secttl"><h2 class="serif">같은 분야 기사</h2></div><div class="cards">' + rel.map(card).join('') + '</div></div>';
+    var pv = list[i - 1], nx = list[i + 1];
+    if (i > -1 && (pv || nx)) h += '<div class="pn art" style="max-width:none">' + (nx ? '<a href="' + href(nx) + '">‹ 이전 기사<b class="serif">' + esc(nx.title) + '</b></a>' : '<span></span>') + (pv ? '<a href="' + href(pv) + '">다음 기사 ›<b class="serif">' + esc(pv.title) + '</b></a>' : '<span></span>') + '</div>';
+    document.title = a.title + ' - 큐비아 어린이 신문';
+    return h;
+  }
+  function openVideo(a) {
+    var src = embedSrc(a.video), fig = $('#fig');
+    if (src) { fig.querySelector('.ph').outerHTML = '<div class="player"><iframe src="' + src + '" title="기사 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'; }
+    else { var u = safeUrl(a.video); if (u) window.open(u, '_blank', 'noopener'); }
+  }
+
+  /* ===== 편집실 ===== */
+  var edList = [], editing = null;
+  function loginForm(msg) {
+    return '<div class="login box"><h2 class="serif" style="margin:0 0 4px;color:var(--navy)">편집실 로그인</h2><div class="hint" style="font-size:13px;color:var(--mute)">선생님(관리자)만 들어올 수 있어요.</div><form id="lf" class="frm"><label class="l">이메일</label><input type="email" id="lem" autocomplete="username"><label class="l">비밀번호</label><input type="password" id="lpw" autocomplete="current-password"><div class="msg" id="lmsg">' + esc(msg || '') + '</div><div class="acts"><button class="btn pri" type="submit">로그인</button><a class="btn" href="#/">신문 보기</a></div></form></div>';
+  }
+  async function viewEdit() {
+    drawNav('x'); $('#nav').innerHTML = '<a href="#/" >← 신문으로</a><a class="on" href="#/edit">편집실</a>';
+    if (!ONLINE) return '<div class="empty">서버가 연결되지 않아 편집실을 쓸 수 없어요.</div>';
+    if (!admin) return loginForm();
+    if (editing) return formHTML();
+    try { edList = await query(false); } catch (e) { return e.message === 'auth' ? loginForm('로그인이 만료됐어요. 다시 로그인해 주세요.') : '<div class="empty">목록을 불러오지 못했어요. (' + esc(e.message) + ')</div>'; }
+    edList = sortNews(edList);
+    var h = '<div class="ed-h"><h2 class="serif">편집실</h2><span><button class="btn pri" id="newA">+ 새 기사 쓰기</button> <button class="btn" id="imp">기사 파일 불러오기</button><input type="file" id="impf" accept=".json,application/json" hidden> <button class="btn" id="smp">샘플 기사 넣기</button> <button class="btn" id="out">로그아웃</button></span></div>';
+    h += '<div class="note">기사를 쓰고 <b>게시</b>를 누르면 신문에 바로 나타납니다. <b>임시 저장</b>한 기사는 나만 볼 수 있어요.</div>';
+    h += edList.length ? '<div class="box" style="padding:0;overflow-x:auto"><table><thead><tr><th>상태</th><th>제목</th><th>분야</th><th>기자</th><th>호</th><th></th></tr></thead><tbody>' + edList.map(function (a) {
+      return '<tr><td><span class="stt ' + (a.published ? 'on' : 'off') + '">' + (a.published ? '게시' : '임시') + '</span></td><td><b>' + esc(a.title) + '</b>' + (a.top ? ' <span class="tag v">톱</span>' : '') + '</td><td>' + esc(a.section) + '</td><td>' + esc(a.reporter) + ' (' + esc(a.grade) + ')</td><td>' + esc(a.edition) + '</td><td style="white-space:nowrap"><button class="btn" data-e="' + esc(a.id) + '">수정</button> <button class="btn dng" data-d="' + esc(a.id) + '">삭제</button></td></tr>';
+    }).join('') + '</tbody></table></div>' : '<div class="empty">아직 기사가 없어요. [+ 새 기사 쓰기] 또는 [샘플 기사 넣기]를 눌러 보세요.</div>';
+    return h;
+  }
+  function formHTML() {
+    var a = editing, eds = editions();
+    return '<div class="ed-h"><h2 class="serif">' + (a._new ? '새 기사' : '기사 수정') + '</h2><button class="btn" id="back">← 목록으로</button></div><form class="frm box" id="af" autocomplete="off">' +
+      '<label class="l">제목</label><input type="text" id="f_title" maxlength="80" value="' + esc(a.title) + '">' +
+      '<label class="l">부제(한두 줄 요약)</label><input type="text" id="f_subtitle" maxlength="120" value="' + esc(a.subtitle) + '">' +
+      '<div class="row"><div><label class="l">분야</label><select id="f_section">' + SECTIONS.map(function (s) { return '<option' + (s === a.section ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></div><div><label class="l">호</label><input type="text" id="f_edition" list="edl" value="' + esc(a.edition) + '"><datalist id="edl">' + eds.map(function (e) { return '<option value="' + esc(e) + '">'; }).join('') + '</datalist></div></div>' +
+      '<div class="row"><div><label class="l">기자 이름</label><input type="text" id="f_reporter" maxlength="20" value="' + esc(a.reporter) + '"><div class="hint">인터넷에 공개돼요. 보호자 동의를 받고, 성만 쓰거나 김○○처럼 적어도 좋아요.</div></div><div><label class="l">학년</label><input type="text" id="f_grade" maxlength="10" value="' + esc(a.grade) + '"></div></div>' +
+      '<label class="l">본문</label><textarea id="f_body">' + esc(a.body) + '</textarea><div class="hint">문단 사이에 빈 줄을 넣어요. 소제목은 ## 로 시작, 표는 | 로 칸을 나누고, 강조 상자는 &gt; 로 시작해요.</div>' +
+      '<label class="l">대표 이미지 (학생이 만든 AI 이미지)</label><div class="imgbox"><div class="ph" id="ipv">' + (okImg(a.img) ? '<img src="' + a.img + '" alt="">' : '<div class="noimg">' + ICON + '</div>') + '</div><div style="flex:1;min-width:200px"><input type="file" id="f_file" accept="image/*"><div class="hint">올리면 자동으로 크기를 줄여서 저장해요.</div><button class="btn dng" type="button" id="imgdel" style="margin-top:8px">이미지 지우기</button></div></div>' +
+      '<label class="l">이미지 설명 (사진 아래 글)</label><input type="text" id="f_caption" maxlength="100" value="' + esc(a.caption) + '">' +
+      '<label class="l">영상 주소 (구글 드라이브 또는 유튜브 링크)</label><input type="url" id="f_video" placeholder="https://youtu.be/..." value="' + esc(a.video) + '"><div class="hint">구글 드라이브는 영상을 우클릭 → 공유 → "링크가 있는 모든 사용자(뷰어)"로 바꾼 뒤 링크를 복사해 넣어요. 유튜브는 "일부 공개" 링크를 써요. 비워도 괜찮아요.</div>' +
+      '<div class="chk"><label><input type="checkbox" id="f_ai"' + (a.ai ? ' checked' : '') + '>AI로 만든 이미지 표시</label><label><input type="checkbox" id="f_top"' + (a.top ? ' checked' : '') + '>톱기사로 올리기</label></div>' +
+      '<div class="msg" id="fmsg"></div><div class="acts"><button class="btn pri" type="button" id="pub">게시</button><button class="btn" type="button" id="draft">임시 저장</button><button class="btn" type="button" id="prev">미리보기</button></div></form><div id="pvw" style="margin-top:22px"></div>';
+  }
+  function readForm() {
+    var g = function (id) { return $('#f_' + id).value.trim(); };
+    return { title: g('title'), subtitle: g('subtitle'), section: $('#f_section').value, edition: g('edition'), reporter: g('reporter'), grade: g('grade'), body: $('#f_body').value.trim(), caption: g('caption'), video: g('video'), ai: $('#f_ai').checked, top: $('#f_top').checked };
+  }
+  function shrink(file, maxW, q, limit) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var sc = Math.min(1, maxW / im.width), c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        var out = c.toDataURL('image/jpeg', q); while (out.length > limit && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+        out.length > limit ? rej(new Error('big')) : res(out);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('img')); };
+      im.src = url;
+    });
+  }
+  async function saveForm(publish) {
+    var o = readForm(), m = $('#fmsg'); m.textContent = '';
+    if (!o.title) { m.textContent = '제목을 써 주세요.'; return; }
+    if (!o.reporter) { m.textContent = '기자 이름을 써 주세요.'; return; }
+    if (!o.body) { m.textContent = '본문을 써 주세요.'; return; }
+    if (o.video && !safeUrl(o.video)) { m.textContent = '영상 주소는 https:// 로 시작해야 해요.'; return; }
+    var a = editing, now = new Date().toISOString();
+    var doc = Object.assign({}, o, { img: a.img || '', thumb: a.thumb || '', published: publish, createdAt: a.createdAt || now, updatedAt: now });
+    try {
+      if (o.top && publish) { var others = edList.filter(function (x) { return x.top && x.id !== a.id; }); for (var i = 0; i < others.length; i++) { var f = await getDoc(others[i].id, true); if (f) { f.top = false; delete f.id; await saveDoc(others[i].id, f); } } }
+      await saveDoc(a.id, doc); toast(publish ? '게시했어요' : '임시 저장했어요'); editing = null; loaded = false; route();
+    } catch (e) { m.textContent = e.message === 'auth' ? '로그인이 만료됐어요. 편집실로 돌아가 다시 로그인해 주세요.' : '저장하지 못했어요. (' + e.message + ')'; if (e.message === 'auth') { editing = null; } }
+  }
+
+  /* ===== 라우터 ===== */
+  var seq = 0;
+  async function route() {
+    var my = ++seq, h = location.hash.replace(/^#\/?/, ''), p = h.split('/'), v = $('#view');
+    window.scrollTo(0, 0); document.title = '큐비아 어린이 신문';
+    await load(!loaded);
+    if (my !== seq) return;
+    if (!edition) edition = (editions()[0]) || '';
+    var html;
+    if (p[0] === 'edit') html = await viewEdit();
+    else if (p[0] === 'a' && p[1]) html = await viewArticle(decodeURIComponent(p[1]));
+    else if (p[0] === 's' && p[1]) html = viewSection(decodeURIComponent(p[1]));
+    else html = viewHome();
+    if (my !== seq) return;
+    v.innerHTML = html;
+    if (p[0] === 'edit') bindEdit();
+  }
+  function bindEdit() {
+    var q = function (id) { return $(id); };
+    if (q('#lf')) q('#lf').onsubmit = async function (e) { e.preventDefault(); q('#lmsg').textContent = '로그인 중…'; try { await signIn(q('#lem').value.trim(), q('#lpw').value); route(); } catch (x) { q('#lmsg').textContent = '로그인하지 못했어요. 이메일과 비밀번호를 확인해 주세요.'; } };
+    if (q('#newA')) q('#newA').onclick = function () { editing = { _new: true, id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title: '', subtitle: '', section: SECTIONS[0], edition: edition || CONFIG.defaultEdition, reporter: '', grade: '', body: '', caption: '', video: '', ai: true, top: false, img: '', thumb: '' }; route(); };
+    if (q('#out')) q('#out').onclick = function () { admin = null; try { sessionStorage.removeItem('quvia-news-admin'); } catch (e) {} route(); };
+    if (q('#imp')) {
+      q('#imp').onclick = function () { q('#impf').click(); };
+      q('#impf').onchange = async function () {
+        var f = this.files[0]; if (!f) return;
+        try {
+          var j = JSON.parse(await f.text()), arr = (j && j.articles) || [], n = 0, now = Date.now();
+          if (!arr.length || !confirm(arr.length + '개 기사를 임시 저장 상태로 불러올까요?\n(영상 주소를 넣고 [게시]를 눌러야 신문에 나와요)')) return;
+          for (var i = 0; i < arr.length; i++) {
+            var x = arr[i]; if (!x || typeof x.title !== 'string' || typeof x.body !== 'string' || typeof x.reporter !== 'string') continue;
+            var t = new Date(x.createdAt || now).toISOString();
+            await saveDoc('n' + (now + i).toString(36) + Math.random().toString(36).slice(2, 5), { title: x.title.slice(0, 120), subtitle: String(x.subtitle || '').slice(0, 160), section: SECTIONS.indexOf(x.section) > -1 ? x.section : '기자 수첩', edition: String(x.edition || CONFIG.defaultEdition), reporter: x.reporter.slice(0, 20), grade: String(x.grade || '').slice(0, 10), body: x.body, caption: String(x.caption || '').slice(0, 200), video: '', ai: x.ai !== false, top: false, img: okImg(x.img) ? x.img : '', thumb: okImg(x.thumb) ? x.thumb : '', published: false, createdAt: t, updatedAt: new Date().toISOString() });
+            n++;
+          }
+          toast(n + '개를 불러왔어요'); route();
+        } catch (e) { toast('불러오지 못했어요'); }
+      };
+    }
+    if (q('#smp')) q('#smp').onclick = async function () { if (!confirm('샘플 기사 4개를 임시 저장 상태로 넣을까요?\n(게시 전에는 신문에 보이지 않고, 목록에서 지울 수 있어요)')) return; try { var s = sampleNews(); for (var i = 0; i < s.length; i++) { var o = s[i], id = 'sample' + Date.now().toString(36) + i; delete o.id; o.published = false; await saveDoc(id, o); } toast('샘플을 넣었어요'); route(); } catch (e) { toast('실패했어요'); } };
+    $('#view').onclick = async function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.e) { try { var f = await getDoc(b.dataset.e, true); if (f) { editing = f; route(); } } catch (x) { toast('불러오지 못했어요'); } }
+      else if (b.dataset.d) { if (confirm('이 기사를 완전히 지울까요?\n되돌릴 수 없어요.')) { try { await delDoc(b.dataset.d); toast('지웠어요'); loaded = false; route(); } catch (x) { toast('지우지 못했어요'); } } }
+    };
+    if (q('#back')) q('#back').onclick = function () { editing = null; route(); };
+    if (q('#pub')) {
+      q('#pub').onclick = function () { saveForm(true); }; q('#draft').onclick = function () { saveForm(false); };
+      q('#prev').onclick = function () { var o = Object.assign({}, editing, readForm(), { createdAt: editing.createdAt || new Date().toISOString() }); current = o; q('#pvw').innerHTML = '<div class="note">미리보기 (아직 저장되지 않았어요)</div><div class="box">' + articleHTML(o, true) + '</div>'; q('#pvw').scrollIntoView({ behavior: 'smooth' }); };
+      q('#imgdel').onclick = function () { editing.img = ''; editing.thumb = ''; q('#ipv').innerHTML = '<div class="noimg">' + ICON + '</div>'; };
+      q('#f_file').onchange = async function () {
+        var f = this.files[0]; if (!f) return; var m = q('#fmsg'); m.textContent = '이미지 줄이는 중…';
+        try { editing.img = await shrink(f, 1000, 0.82, 300000); editing.thumb = await shrink(f, 360, 0.75, 40000); q('#ipv').innerHTML = '<img src="' + editing.img + '" alt="">'; m.textContent = ''; }
+        catch (e) { m.textContent = '이미지를 불러오지 못했어요. 다른 사진으로 올려 주세요.'; }
+      };
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var ph = e.target.closest('[data-vid]'); if (ph) { if (current) openVideo(current); }
+    if (e.target.id === 'share') { var u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('주소를 복사했어요'); }, function () { prompt('아래 주소를 복사하세요', u); }); }
+  });
+  $('#logo').onclick = function () { location.hash = '#/'; };
+  $('#today').textContent = (function () { var d = new Date(); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일'; })();
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
