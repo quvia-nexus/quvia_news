@@ -371,7 +371,7 @@
     $('#nav2').innerHTML = SECTIONS.map(function (s) { var has = news.some(function (a) { return a.section === s; }); return '<a href="#/s/' + encodeURIComponent(s) + '" class="' + (sec === s ? 'on' : '') + (has ? '' : ' z') + '">' + esc(s) + '</a>'; }).join('');
     $('#nav2wrap').style.display = main === 'edit' ? 'none' : '';
     var eds = editions(), slot = $('#edslot');
-    slot.innerHTML = (eds.length > 1 && main === 'home') ? '<select id="edSel" aria-label="호 선택">' + eds.map(function (e) { return '<option' + (e === edition ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('') + '</select>' : (edition && main === 'home' ? esc(edition) : '');
+    slot.innerHTML = (eds.length > 1 && main === 'none') ? '<select id="edSel" aria-label="호 선택">' + eds.map(function (e) { return '<option' + (e === edition ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('') + '</select>' : '';
     var sel = $('#edSel'); if (sel) sel.onchange = function () { edition = sel.value; route(); };
   }
   function problem() {
@@ -401,27 +401,9 @@
 
   /* ----- 홈 ----- */
   function viewHome() {
+    var h = viewAll({});
     drawNav('home', '');
-    var list = inEd(), p = problem();
-    if (p) return p;
-    if (!list.length) return '<div class="empty">아직 실린 기사가 없어요.<br>어린이 기자단이 열심히 취재하고 있어요!</div>';
-    var top = list[0], rest = list.slice(1), h = '<section class="lead"><a class="big" href="' + href(top) + '">' + thumb(top) + '<div class="kick" style="margin-top:12px">' + esc(top.section) + ' · 톱기사</div><h2 class="serif" style="margin-top:4px">' + esc(top.title) + '</h2><p>' + esc(top.subtitle) + '</p><div class="meta">' + byline(top) + ' · ' + fmt(top.createdAt) + vtxt(top) + ' ' + tags(top) + '</div></a>';
-    h += '<aside class="side"><h3>주요 기사</h3>' + rest.slice(0, 4).map(function (a) { return '<a class="it" href="' + href(a) + '"><div><div class="kick">' + esc(a.section) + '</div><b class="serif">' + esc(a.title) + '</b><div class="meta">' + byline(a) + '</div></div>' + thumb(a) + '</a>'; }).join('') + (rest.length ? '' : '<div class="meta" style="padding:12px 0">다음 기사를 기다려 주세요.</div>') + '</aside></section>';
-    var pop = statsOk ? popular(news, 5) : [], rp = CONFIG.showRanking ? ranked(reporters(news), 'n', 'v').slice(0, 3) : [];
-    if (pop.length || rp.length) {
-      h += '<div class="two">';
-      if (pop.length) h += '<div><div class="secttl" style="margin-top:34px"><h2 class="serif">많이 읽은 기사</h2><a href="#/rank?t=a">전체 순위 ›</a></div><table class="rk"><tbody>' + pop.map(function (a, i) { return '<tr class="' + (i === 0 ? 'g1' : '') + '"><td class="no">' + (i + 1) + '</td><td><a href="' + href(a) + '"><b class="serif">' + esc(a.title) + '</b></a><br><small>' + byline(a) + '</small></td><td class="v">' + (a.views || 0) + '회</td></tr>'; }).join('') + '</tbody></table></div>';
-      if (rp.length) h += '<div><div class="secttl" style="margin-top:34px"><h2 class="serif">기자단 랭킹 · 기사 수</h2><a href="#/rank">전체 순위 ›</a></div>' + rankTable(rp, '기사', '편', 'n') + '</div>';
-      h += '</div>';
-    }
-    SECTIONS.forEach(function (s) {
-      var xs = list.filter(function (a) { return a.section === s; });
-      if (xs.length) h += '<div class="secttl"><h2 class="serif">' + esc(s) + '</h2><a href="#/s/' + encodeURIComponent(s) + '">더보기 ›</a></div><div class="cards">' + xs.slice(0, 3).map(card).join('') + '</div>';
-    });
-    var vs = list.filter(function (a) { return a.video; });
-    if (vs.length) h += '<div class="vstrip"><div class="secttl" style="margin-top:14px"><h2 class="serif">영상으로 보는 기사</h2></div><div class="cards">' + vs.slice(0, 3).map(card).join('') + '</div></div>';
-    h += '<div class="acts" style="justify-content:center;margin-top:30px"><a class="btn pri" href="#/all">전체 기사 카드로 보기</a><a class="btn" href="#/archive">연 · 월별 보관함</a></div>';
-    return h;
+    return h.replace('<div class="crumb"><a href="#/">홈</a> › 전체 기사</div>', '');
   }
   function viewSection(s) {
     drawNav('', s);
