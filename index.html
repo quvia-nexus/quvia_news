@@ -6,189 +6,182 @@
 <title>큐비아 어린이 신문</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  /* 큐비아 페이퍼 디자인: 네이비 · 블루 · 골드 세 가지 색 + 종이색 바탕 (탐구보고서 작성소와 같은 디자인) */
-  :root { --navy:#16305B; --blue:#2B6CB0; --gold:#B8741A; --paper:#FAF8F3; --tint:#EEF3FA; --line:#CBD5E4; --ink:#1B2333; --mute:#5B687E; }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; font-size:16px; line-height:1.7; }
+  /* 큐비아 어린이 신문: 어린이경제신문처럼 차분한 베이지 바탕, 가는 검정 선, 칸으로 나뉜 카드 */
+  :root { --bg:#E9E5DE; --ink:#1B1B1B; --green:#3D9A4B; --red:#C9402B; --blue:#1F5FBF; --mute:#6B6A66; --line:#1B1B1B; --soft:#D9D4CB; --navy:#1B1B1B; --hd:'Jua','Do Hyeon','Noto Sans KR','Malgun Gothic',sans-serif; --sc:#1F5FBF; --st:#fff; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; font-size:16px; line-height:1.7; overflow-wrap:anywhere; }
   a { color:inherit; text-decoration:none; }
   button { font:inherit; cursor:pointer; }
-  .serif { font-family:'Noto Serif KR','Nanum Myeongjo','Batang','Noto Serif CJK KR',serif; }
-  .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
-  .top { background:var(--navy); color:#dbe6f6; font-size:13px; }
-  .top .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:34px; }
-  .top a:hover { text-decoration:underline; }
-  .top select { background:transparent; color:#fff; border:1px solid #5b78a8; border-radius:4px; font-size:13px; padding:2px 6px; width:auto; }
-  .top select option { color:#000; }
-  .mast { text-align:center; padding:22px 0 12px; background:var(--paper); }
-  .mast .row { display:flex; align-items:center; justify-content:center; gap:18px; }
-  .qm { width:50px; height:50px; border-radius:50%; border:3px solid var(--navy); color:var(--navy); display:inline-flex; align-items:center; justify-content:center; font-family:'Noto Serif KR',serif; font-weight:900; font-size:30px; line-height:1; flex:none; position:relative; }
-  .qm::after { content:''; position:absolute; right:-3px; bottom:-3px; width:12px; height:12px; background:var(--gold); border-radius:50%; border:2px solid var(--paper); }
-  .mast h1 { margin:0; font-size:clamp(30px,6vw,52px); letter-spacing:6px; color:var(--navy); font-weight:900; cursor:pointer; line-height:1.2; }
-  .mast .en { font-size:12px; letter-spacing:5px; color:var(--gold); font-weight:700; margin-top:4px; }
-  .mast .sub { font-size:13.5px; color:var(--mute); margin-top:4px; }
-  .rule { border:0; border-top:3px double var(--navy); margin:12px 0 0; }
-  .nav1 { background:var(--paper); border-bottom:1px solid var(--navy); position:sticky; top:0; z-index:6; }
-  .nav1 .wrap { display:flex; gap:2px; overflow-x:auto; white-space:nowrap; }
-  .nav1 a { padding:11px 16px; font-size:15.5px; font-weight:700; color:var(--navy); border-bottom:3px solid transparent; }
-  .nav1 a:hover, .nav1 a.on { border-bottom-color:var(--gold); }
-  .nav2 { background:#fff; border-bottom:1px solid var(--line); }
-  .nav2 .wrap { display:flex; gap:6px; overflow-x:auto; white-space:nowrap; padding-top:8px; padding-bottom:8px; }
-  .nav2 a { font-size:13.5px; padding:2px 11px; border:1px solid var(--line); border-radius:14px; color:var(--navy); background:#fff; }
-  .nav2 a.z { color:#97a3b8; }
-  .nav2 a:hover { border-color:var(--navy); }
-  .nav2 a.on { background:var(--navy); color:#fff; border-color:var(--navy); }
-  select, input[type=text], input[type=email], input[type=password], input[type=url], textarea { font:inherit; font-size:15px; padding:8px 10px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink); width:100%; }
-  main { padding:24px 0 44px; min-height:60vh; }
-  .secttl { display:flex; align-items:baseline; justify-content:space-between; border-top:3px solid var(--navy); border-bottom:1px solid var(--line); margin:34px 0 16px; padding:7px 0 6px; }
-  .secttl h2 { margin:0; font-size:21px; color:var(--navy); }
-  .secttl a { font-size:13px; color:var(--blue); font-weight:700; }
-  .kick { font-size:12.5px; font-weight:700; color:var(--gold); letter-spacing:.3px; }
-  .noimg { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--tint); color:var(--blue); }
+  .serif, h1, h2, h3 { font-family:'Noto Sans KR','Malgun Gothic',sans-serif; font-weight:700; }
+  .wrap { width:min(96vw,1640px); margin:0 auto; padding:0 12px; }
+  .hd .hdin { display:grid; grid-template-columns:150px 1fr 150px; align-items:center; gap:12px; padding-top:22px; padding-bottom:18px; }
+  .hbtn { width:62px; height:62px; border:1px solid var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:12px; font-weight:700; line-height:1.2; background:transparent; }
+  .hbtn:hover { background:#fff; }
+  .hbtn svg { width:26px; height:26px; }
+  .brand { text-align:center; }
+  .brand h1 { margin:0; font-family:var(--hd); font-weight:400; font-size:clamp(34px,5.6vw,66px); line-height:1.15; color:var(--ink); cursor:pointer; letter-spacing:1px; }
+  .brand h1 .g { color:var(--green); }
+  .brand .tl { font-size:13.5px; color:var(--mute); margin-top:2px; }
+  .ysel { display:flex; gap:6px; justify-content:flex-end; }
+  .ysel select { width:auto; font-size:13px; padding:3px 6px; border:1px solid var(--ink); border-radius:0; background:transparent; }
+  .nav { border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+  .nav .wrap { display:grid; grid-template-columns:repeat(5,1fr); padding:0 12px; }
+  .nav a { text-align:center; padding:13px 6px; font-weight:700; font-size:16px; color:var(--sc); border-left:1px solid #bdb8ad; border-bottom:1px solid #bdb8ad; line-height:1.4; }
+  .nav a:nth-child(5n+1) { border-left:0; }
+  .nav a:nth-child(n+6) { border-bottom:0; }
+  .nav a:hover { background:#fff; }
+  .nav a.on { background:var(--sc); color:var(--st); }
+  .nav.one .wrap { display:flex; justify-content:center; }
+  .nav.one a { border:0; padding:13px 26px; color:var(--ink); }
+  select, input[type=text], input[type=email], input[type=password], input[type=url], textarea { font:inherit; font-size:15px; padding:8px 10px; border:1px solid var(--ink); border-radius:0; background:#fff; color:var(--ink); width:100%; }
+  main { padding:26px 0 48px; min-height:60vh; }
+  .home { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:30px; align-items:start; }
+  .sbar { border-top:3px solid var(--ink); }
+  .secttl { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 14px; padding-bottom:8px; border-bottom:1px solid var(--ink); flex-wrap:wrap; }
+  .secttl h2 { margin:0; font-size:22px; color:var(--ink); }
+  .secttl .cnt, .secttl a { font-size:13.5px; color:var(--mute); }
+  .secttl a { color:var(--blue); font-weight:700; }
+  .noimg { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--soft); color:var(--mute); }
   .noimg svg { width:34%; max-width:64px; opacity:.7; }
-  .ph { position:relative; background:var(--tint); overflow:hidden; border-radius:2px; }
+  .ph { position:relative; background:var(--soft); overflow:hidden; }
   .ph img { width:100%; height:100%; object-fit:cover; display:block; }
-  .tag { display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--navy); border-radius:2px; padding:0 7px; line-height:20px; }
-  .tag.v { background:var(--gold); }
-  .tag.ai { background:#fff; color:var(--navy); border:1px solid var(--navy); }
-  .lead { display:grid; grid-template-columns:1.8fr 1fr; gap:30px; }
-  .lead .big .ph { aspect-ratio:16/10; }
-  .lead .big h2 { font-size:clamp(25px,4vw,34px); line-height:1.35; margin:14px 0 8px; color:var(--navy); font-weight:900; }
-  .lead .big p { margin:0; color:var(--mute); font-size:16.5px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--ink); padding:0 8px; line-height:20px; }
+  .tag.v { background:var(--red); }
+  .tag.ai { background:#fff; color:var(--ink); border:1px solid var(--ink); line-height:18px; }
   .meta { font-size:13px; color:var(--mute); margin-top:8px; }
-  .side { border-left:1px solid var(--line); padding-left:26px; }
-  .side h3 { margin:0 0 4px; font-size:15px; color:var(--navy); border-bottom:2px solid var(--navy); padding-bottom:6px; letter-spacing:1px; }
-  .side .it { display:grid; grid-template-columns:1fr 84px; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
-  .side .it .ph { aspect-ratio:1/1; }
-  .side .it b { font-size:15.5px; line-height:1.45; font-weight:700; }
-  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:24px 22px; }
-  .card { background:#fff; border:1px solid var(--line); border-top:3px solid var(--navy); padding:0 0 12px; display:block; }
-  .card .ph { aspect-ratio:16/10; border-radius:0; }
-  .card .cb { padding:10px 14px 0; }
-  .card h3 { margin:2px 0 4px; font-size:17.5px; line-height:1.45; font-weight:700; color:var(--navy); }
-  .card p { margin:0 0 4px; font-size:14px; color:var(--mute); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .card:hover { box-shadow:0 4px 14px rgba(22,48,91,.14); }
-  .card:hover h3, .it:hover b, .big:hover h2 { text-decoration:underline; }
-  .vstrip { background:var(--tint); padding:6px 18px 20px; margin-top:34px; border-top:3px solid var(--blue); }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
-  .rk { width:100%; border-collapse:collapse; background:#fff; }
-  .rk td, .rk th { padding:9px 12px; border-bottom:1px solid var(--line); font-size:15px; }
-  .rk th { background:var(--navy); color:#fff; font-size:13.5px; }
-  .rk .no { width:54px; text-align:center; font-family:'Noto Serif KR',serif; font-weight:900; font-size:19px; color:var(--navy); }
-  .rk tr.g1 .no { color:var(--gold); }
-  .rk .v { text-align:right; white-space:nowrap; font-weight:700; color:var(--navy); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); border-top:1px solid var(--ink); border-left:1px solid var(--ink); }
+  .card { display:flex; flex-direction:column; padding:22px 22px 16px; border-right:1px solid var(--ink); border-bottom:1px solid var(--ink); margin:0; }
+  .card:hover { background:#fff; }
+  .card .ph { aspect-ratio:3/2; }
+  .card h3 { margin:16px 0 8px; font-size:18px; line-height:1.5; font-weight:700; color:var(--ink); min-height:54px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .card p { margin:0 0 10px; font-size:14.5px; color:var(--mute); line-height:1.65; flex:1; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .card .ft { display:flex; justify-content:space-between; gap:8px; font-size:13px; color:var(--mute); margin-top:6px; }
+  .card .ft b { color:var(--sc); font-weight:700; text-align:right; }
+  .card .ct { font-size:12.5px; color:var(--mute); margin-top:4px; }
+  .more { display:block; margin:30px auto 0; background:#000; color:#fff; border:0; padding:14px 58px; font-weight:700; font-size:16px; }
+  .more:hover { background:#333; }
+  .rbox { border-top:3px solid var(--ink); background:transparent; }
+  .rbox h2 { margin:10px 0 8px; font-size:19px; }
+  .rtabs { display:flex; border-bottom:1px solid var(--ink); }
+  .rtabs button { flex:1; background:transparent; border:0; border-bottom:3px solid transparent; padding:7px 2px; font-weight:700; font-size:14.5px; color:var(--mute); }
+  .rtabs button.on { color:var(--ink); border-bottom-color:var(--green); }
+  .rl { list-style:none; margin:0; padding:0; }
+  .rl li { display:grid; grid-template-columns:34px 1fr auto; gap:6px; align-items:center; padding:10px 2px; border-bottom:1px solid #bdb8ad; }
+  .rl .n { font-weight:900; font-size:19px; text-align:center; color:var(--ink); }
+  .rl li.g1 .n { color:var(--green); }
+  .rl a:hover { text-decoration:underline; }
+  .rl small { color:var(--mute); margin-left:4px; }
+  .rl .v { font-weight:700; color:var(--ink); white-space:nowrap; }
+  .rnote { font-size:12.5px; color:var(--mute); margin:8px 0 0; line-height:1.55; }
+  .rk { width:100%; border-collapse:collapse; background:transparent; border-top:1px solid var(--ink); }
+  .rk td, .rk th { padding:10px 14px; border-bottom:1px solid #bdb8ad; font-size:15px; }
+  .rk th { background:transparent; color:var(--mute); font-size:13px; border-bottom:1px solid var(--ink); }
+  .rk .no { width:62px; text-align:center; font-weight:900; font-size:19px; }
+  .rk tr.g1 .no { color:var(--green); }
+  .rk .v { text-align:right; white-space:nowrap; font-weight:700; }
   .rk a:hover { text-decoration:underline; }
   .rk small { color:var(--mute); }
-  .empty { text-align:center; color:var(--mute); padding:60px 10px; border:1px dashed var(--line); background:#fff; }
-  footer { background:var(--navy); color:#dbe6f6; font-size:13px; padding:24px 0; }
+  .empty { text-align:center; color:var(--mute); padding:60px 10px; border:1px dashed var(--ink); }
+  footer { border-top:1px solid var(--ink); color:var(--mute); font-size:13.5px; padding:22px 0 30px; }
   footer .wrap { line-height:1.85; }
-  footer b { color:#fff; }
-  .crumb { font-size:13px; color:var(--mute); }
-  .crumb a { color:var(--blue); }
-  .art { max-width:780px; margin:0 auto; }
-  .art h1 { font-size:clamp(27px,5vw,38px); line-height:1.35; margin:10px 0 8px; color:var(--navy); font-weight:900; }
-  .art .st { font-size:18px; color:var(--mute); margin:0 0 14px; }
-  .byl { font-size:14px; color:var(--mute); padding:8px 0; border-top:2px solid var(--navy); border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  footer b { color:var(--ink); }
+  footer a { text-decoration:underline; }
+  .crumb { font-size:13.5px; color:var(--mute); margin-bottom:6px; }
+  .crumb a { color:var(--green); font-weight:700; }
+  .art { max-width:980px; margin:0 auto; background:#fff; border:1px solid var(--ink); padding:28px 38px 32px; }
+  .art h1 { font-size:clamp(26px,4.2vw,40px); line-height:1.4; margin:12px 0 8px; color:var(--ink); }
+  .art .st { font-size:18px; color:var(--mute); margin:0 0 14px; font-weight:400; }
+  .byl { font-size:14px; color:var(--mute); padding:8px 0; border-top:2px solid var(--ink); border-bottom:1px solid var(--soft); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
   figure { margin:18px 0; }
-  figure .ph { aspect-ratio:16/10; border-radius:2px; }
+  figure .ph { aspect-ratio:16/10; border:1px solid var(--ink); }
   figure.vid .ph { cursor:pointer; }
-  .play { position:absolute; left:50%; top:50%; width:68px; height:68px; margin:-34px 0 0 -34px; border-radius:50%; background:rgba(22,48,91,.85); display:flex; align-items:center; justify-content:center; }
+  .play { position:absolute; left:50%; top:50%; width:72px; height:72px; margin:-36px 0 0 -36px; border-radius:50%; background:rgba(0,0,0,.78); display:flex; align-items:center; justify-content:center; }
   .play::after { content:''; border-left:22px solid #fff; border-top:13px solid transparent; border-bottom:13px solid transparent; margin-left:6px; }
-  .ph .tg { position:absolute; left:10px; top:10px; display:flex; gap:6px; }
+  .ph .tg { position:absolute; left:10px; top:10px; display:flex; gap:6px; flex-wrap:wrap; }
   figcaption { font-size:13.5px; color:var(--mute); margin-top:6px; }
   .player { position:relative; aspect-ratio:16/9; background:#000; overflow:hidden; }
   .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .txt p { font-size:17.5px; line-height:1.95; margin:0 0 16px; word-break:keep-all; }
-  .txt h3 { font-size:21px; color:var(--navy); margin:30px 0 10px; line-height:1.4; border-left:4px solid var(--gold); padding-left:10px; }
-  .txt blockquote { margin:18px 0; padding:12px 18px; background:var(--tint); border-left:4px solid var(--navy); font-size:17px; line-height:1.9; }
-  .txt .tbw { overflow-x:auto; margin:14px 0 20px; }
-  .txt table { font-size:15px; min-width:420px; }
-  .txt td, .txt th { vertical-align:top; line-height:1.6; }
-  .endby { border-top:2px solid var(--navy); margin-top:26px; padding-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; }
-  .endby b { font-size:17px; color:var(--navy); }
-  .btn { border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:3px; padding:7px 14px; font-weight:700; font-size:14px; }
-  .btn:hover { background:var(--tint); }
-  .btn.pri { background:var(--navy); color:#fff; }
-  .btn.pri:hover { filter:brightness(1.15); }
+  .txt p { font-size:18px; line-height:2; margin:0 0 16px; word-break:keep-all; }
+  .txt h3 { font-size:23px; color:var(--ink); margin:32px 0 10px; line-height:1.4; border-left:6px solid var(--sc); padding-left:12px; }
+  .txt blockquote { margin:18px 0; padding:14px 20px; background:#F3EFE7; border-left:5px solid var(--green); font-size:17.5px; line-height:1.9; }
+  .txt .tbw { margin:14px 0 20px; }
+  .txt table { font-size:15px; }
+  .txt td, .txt th { vertical-align:top; line-height:1.6; word-break:keep-all; }
+  .endby { border-top:2px solid var(--ink); margin-top:26px; padding-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; }
+  .endby b { font-size:18px; color:var(--ink); }
+  .btn { border:1px solid var(--ink); background:#fff; color:var(--ink); padding:7px 18px; font-weight:700; font-size:14.5px; display:inline-block; }
+  .btn:hover { background:var(--soft); }
+  .btn.pri { background:#000; color:#fff; }
+  .btn.pri:hover { background:#333; }
   .btn.dng { border-color:#b3261e; color:#b3261e; }
-  .pn { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
-  .pn a { border:1px solid var(--line); background:#fff; padding:10px 14px; font-size:14px; color:var(--mute); }
-  .pn a b { display:block; color:var(--navy); font-size:15px; line-height:1.45; }
+  .btn.heart { color:var(--red); border-color:var(--red); }
+  .btn.heart.on { background:var(--red); color:#fff; }
+  .pn { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px; }
+  .pn a { border:1px solid var(--ink); background:#fff; padding:10px 16px; font-size:14px; color:var(--mute); }
+  .pn a b { display:block; color:var(--ink); font-size:15.5px; line-height:1.5; }
   .pn a:last-child { text-align:right; }
   .rel { margin-top:34px; }
-  #toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:var(--navy); color:#fff; padding:10px 20px; border-radius:24px; font-size:14px; z-index:20; }
+  #toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:#000; color:#fff; padding:10px 22px; font-size:14px; z-index:20; }
   .ed-h { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-  .ed-h h2 { margin:0; font-size:24px; color:var(--navy); }
-  table { width:100%; border-collapse:collapse; font-size:14.5px; }
-  th { background:var(--navy); color:#fff; text-align:left; padding:8px 10px; font-weight:700; }
-  td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
-  .stt { font-size:12px; font-weight:700; padding:1px 8px; border-radius:10px; }
-  .stt.on { background:var(--gold); color:#fff; } .stt.off { background:var(--tint); color:var(--blue); }
-  .box { border:1px solid var(--line); padding:16px 18px; background:#fff; }
-  .frm label.l { display:block; font-weight:700; color:var(--navy); margin:14px 0 4px; font-size:14.5px; }
-  .frm .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .ed-h h2 { margin:0; font-size:26px; color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; table-layout:auto; }
+  th { background:#000; color:#fff; text-align:left; padding:8px 10px; font-weight:700; }
+  td { padding:8px 10px; border-bottom:1px solid #bdb8ad; vertical-align:middle; }
+  .stt { font-size:12px; font-weight:700; padding:1px 10px; }
+  .stt.on { background:var(--green); color:#fff; } .stt.off { background:var(--soft); color:var(--ink); }
+  .box { border:1px solid var(--ink); padding:16px 20px; background:#fff; }
+  .frm label.l { display:block; font-weight:700; color:var(--ink); margin:14px 0 4px; font-size:14.5px; }
+  .frm .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .frm .hint { font-size:13px; color:var(--mute); margin-top:3px; }
-  .frm textarea { min-height:240px; line-height:1.8; }
+  .frm textarea { min-height:260px; line-height:1.8; }
   .chk { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
   .chk label { display:flex; align-items:center; gap:6px; font-size:15px; }
   .chk input { width:18px; height:18px; }
   .imgbox { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; }
-  .imgbox .ph { width:240px; aspect-ratio:16/10; flex:none; }
-  .msg { color:#b3261e; font-size:14px; min-height:20px; margin-top:8px; }
-  .login { max-width:420px; margin:30px auto; }
-  .acts { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
-  .note { background:var(--tint); border-left:4px solid var(--blue); padding:10px 14px; font-size:14px; color:var(--navy); margin-bottom:14px; }
-  /* 필터 · 탭 · 칩 */
-  .flt { display:flex; gap:10px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); padding:12px 14px; margin-bottom:12px; align-items:end; }
-  .flt label { font-size:12.5px; font-weight:700; color:var(--navy); display:block; margin-bottom:2px; }
-  .flt select { width:auto; min-width:110px; padding:6px 8px; font-size:14px; }
-  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 16px; }
-  .chips a { font-size:13.5px; padding:3px 12px; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:14px; }
-  .chips a.on { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .chips a.z { color:#97a3b8; }
-  .tabs { display:flex; gap:0; border-bottom:2px solid var(--navy); margin:0 0 16px; }
-  .tabs a { padding:8px 16px; font-weight:700; color:var(--navy); background:#fff; border:1px solid var(--line); border-bottom:0; margin-right:4px; font-size:14.5px; }
-  .tabs a.on { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .arch { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-bottom:8px; }
-  .arch a { background:#fff; border:1px solid var(--line); padding:8px 6px; text-align:center; color:var(--navy); font-weight:700; }
-  .arch a small { display:block; font-weight:400; color:var(--mute); font-size:12.5px; }
-  .arch a.z { color:#97a3b8; background:transparent; }
-  .arch a:not(.z):hover { border-color:var(--navy); background:var(--tint); }
-  /* 댓글 */
-  .cm { margin-top:34px; border-top:3px solid var(--navy); padding-top:6px; }
-  .cm h2 { font-size:19px; color:var(--navy); margin:8px 0 10px; }
-  .cm .c { padding:10px 0; border-bottom:1px solid var(--line); }
-  .cm .c b { color:var(--navy); }
-  .cm .c small { color:var(--mute); margin-left:6px; }
+  .imgbox .ph { width:260px; aspect-ratio:16/10; flex:none; border:1px solid var(--ink); }
+  .msg { color:#b3261e; font-size:14px; min-height:20px; margin-top:8px; font-weight:700; }
+  .login { max-width:460px; margin:30px auto; }
+  .acts { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+  .note { background:#F3EFE7; border-left:4px solid var(--green); padding:10px 16px; font-size:14px; color:var(--ink); margin-bottom:14px; }
+  .tabs { display:flex; gap:0; margin:0 0 16px; border-bottom:1px solid var(--ink); flex-wrap:wrap; }
+  .tabs a { padding:8px 20px; font-weight:700; color:var(--mute); border-bottom:3px solid transparent; font-size:15px; }
+  .tabs a.on { color:var(--ink); border-bottom-color:var(--green); }
+  .cm { margin-top:34px; border-top:2px solid var(--ink); padding-top:6px; }
+  .cm h2 { font-size:20px; color:var(--ink); margin:10px 0 10px; }
+  .cm .c { padding:10px 0; border-bottom:1px solid var(--soft); }
+  .cm .c b { color:var(--ink); }
+  .cm .c small { color:var(--mute); margin-left:8px; }
   .cm .c p { margin:4px 0 0; line-height:1.7; word-break:break-word; }
-  .cm form { margin-top:14px; background:#fff; border:1px solid var(--line); padding:12px 14px; }
+  .cm form { margin-top:14px; background:#F3EFE7; border:1px solid var(--soft); padding:12px 16px; }
   .cm .hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+  @media (max-width:1100px) { .home { grid-template-columns:1fr; } }
+  @media (max-width:900px) { .nav .wrap { grid-template-columns:repeat(2,1fr); } .nav a, .nav a:nth-child(5n+1) { border-left:1px solid #bdb8ad; border-bottom:1px solid #bdb8ad; } .nav a:nth-child(2n+1) { border-left:0; } .nav a:nth-child(n+6) { border-bottom:1px solid #bdb8ad; } .nav a:nth-last-child(-n+2) { border-bottom:0; } }
   @media (max-width:760px) {
-    .lead, .two { grid-template-columns:1fr; }
-    .side { border-left:0; padding-left:0; }
-    .cards { grid-template-columns:1fr 1fr; gap:14px; }
+    .hd .hdin { grid-template-columns:62px 1fr; } .ysel { grid-column:1 / -1; justify-content:center; }
     .frm .row { grid-template-columns:1fr; }
     .imgbox .ph { width:100%; }
-    .arch { grid-template-columns:repeat(4,1fr); }
-    .qm { width:38px; height:38px; font-size:23px; }
-    .mast .row { gap:10px; }
+    .art { padding:18px 16px 22px; }
+    .cm form .row { grid-template-columns:1fr !important; }
   }
-  @media (max-width:480px) { .cards { grid-template-columns:1fr; } .pn { grid-template-columns:1fr; } .arch { grid-template-columns:repeat(3,1fr); } .qm { display:none; } }
+  @media (max-width:480px) { .pn { grid-template-columns:1fr; } .card { padding:16px 14px 12px; } }
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span id="today"></span><span><span id="edslot"></span> <a href="#/edit" style="margin-left:10px">편집실</a></span></div></div>
-<header class="mast"><div class="wrap"><div class="row"><span class="qm" aria-hidden="true">Q</span><h1 class="serif" id="logo">큐비아 어린이 신문</h1><span class="qm" aria-hidden="true">Q</span></div><div class="en">QUVIA LAB TIMES</div><div class="sub">질문하고 · 코딩하고 · 결과로 증명한다 &nbsp;|&nbsp; 큐비아 탐구학원 어린이 기자단</div><hr class="rule"></div></header>
-<nav class="nav1"><div class="wrap" id="nav1"></div></nav>
-<nav class="nav2" id="nav2wrap"><div class="wrap" id="nav2"></div></nav>
+<header class="hd"><div class="wrap hdin">
+  <a class="hbtn" id="homeBtn" href="#/" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>홈</a>
+  <div class="brand"><h1 id="logo"><span class="g">큐비아</span> 어린이 신문</h1><div class="tl">질문하고 · 코딩하고 · 결과로 증명한다 &nbsp;|&nbsp; <span id="today"></span></div></div>
+  <div class="ysel" id="ysel"></div>
+</div></header>
+<nav class="nav" id="navbox"><div class="wrap" id="nav"></div></nav>
 <main><div class="wrap" id="view"></div></main>
 <footer><div class="wrap">
   <div><b>큐비아 어린이 신문</b> · 큐비아 탐구학원 어린이 기자단이 직접 취재하고 씁니다.</div>
   <div>기사의 이미지는 학생이 AI로 만든 그림이며, 기사 내용은 학생의 조사와 생각을 담은 글입니다.</div>
   <div>댓글은 담당 교사의 확인을 거쳐 게재됩니다. 기사와 댓글에는 개인정보를 쓰지 않습니다.</div>
-  <div>ⓒ 큐비아 탐구학원 · quvia-lab.com</div>
+  <div>ⓒ 큐비아 탐구학원 · quvia-lab.com · <a href="#/edit">편집실</a></div>
 </div></footer>
 <div id="toast" hidden></div>
 
@@ -208,24 +201,24 @@
   };
   /* 취재 분야 (혼합형). old = 이전 이름 → 이미 올린 기사는 새 이름으로 자동 연결됩니다 */
   var SEC = [
-    { n: '스마트홈 · 생활', old: ['집'], d: '집과 일상 속 스마트 기기와 AI를 취재합니다.' },
-    { n: '에듀테크 · 교육', old: ['학교 · 공부'], d: '학교와 공부를 바꾸는 AI·디지털 학습 도구를 살펴봅니다.' },
-    { n: '모빌리티 · 교통', old: ['길 · 교통'], d: '자율주행과 교통 안전, 이동의 미래를 다룹니다.' },
-    { n: '헬스케어 · 보건', old: ['건강'], d: '건강을 지키는 기술과 생활 습관을 조사합니다.' },
-    { n: '푸드테크 · 식생활', old: ['먹거리'], d: '먹거리와 식생활에 쓰이는 기술을 탐구합니다.' },
-    { n: '문화 · 엔터테인먼트', old: ['놀이 · 취미'], d: '놀이와 취미, 영상과 게임 속 AI를 취재합니다.' },
-    { n: '안전 · 재난 대응', old: ['안전'], d: '생활 속 위험을 막고 재난에 대비하는 방법을 찾습니다.' },
-    { n: '환경 · 에너지', old: ['환경'], d: '지구와 에너지를 지키는 기술과 실천을 다룹니다.' },
-    { n: '사회 · 소통', old: ['마음 · 관계'], d: '사람과 사람, 사람과 AI의 소통을 들여다봅니다.' },
-    { n: '펫테크 · 생명과학', old: ['반려동물 · 식물'], d: '반려동물과 식물, 생명을 돌보는 기술을 취재합니다.' },
-    { n: '취재 후기 · 칼럼', old: ['기자 수첩'], d: '기자가 직접 쓴 취재 후기와 생각을 싣습니다.' }
+    { c: '#C2520A', t: '#fff', n: '스마트홈 · 생활', old: ['집'], d: '집과 일상 속 스마트 기기와 AI를 취재합니다.' },
+    { c: '#1F5FBF', t: '#fff', n: '에듀테크 · 교육', old: ['학교 · 공부'], d: '학교와 공부를 바꾸는 AI·디지털 학습 도구를 살펴봅니다.' },
+    { c: '#0B7F96', t: '#fff', n: '모빌리티 · 교통', old: ['길 · 교통'], d: '자율주행과 교통 안전, 이동의 미래를 다룹니다.' },
+    { c: '#C92F2F', t: '#fff', n: '헬스케어 · 보건', old: ['건강'], d: '건강을 지키는 기술과 생활 습관을 조사합니다.' },
+    { c: '#8A6100', t: '#fff', n: '푸드테크 · 식생활', old: ['먹거리'], d: '먹거리와 식생활에 쓰이는 기술을 탐구합니다.' },
+    { c: '#7A3FC4', t: '#fff', n: '문화 · 엔터테인먼트', old: ['놀이 · 취미'], d: '놀이와 취미, 영상과 게임 속 AI를 취재합니다.' },
+    { c: '#C2255C', t: '#fff', n: '안전 · 재난 대응', old: ['안전'], d: '생활 속 위험을 막고 재난에 대비하는 방법을 찾습니다.' },
+    { c: '#2F8A44', t: '#fff', n: '환경 · 에너지', old: ['환경'], d: '지구와 에너지를 지키는 기술과 실천을 다룹니다.' },
+    { c: '#3F51C4', t: '#fff', n: '사회 · 소통', old: ['마음 · 관계', '기자 수첩'], d: '사람과 사람, 사람과 AI의 소통을 들여다봅니다.' },
+    { c: '#0F7F6C', t: '#fff', n: '펫테크 · 생명과학', old: ['반려동물 · 식물'], d: '반려동물과 식물, 생명을 돌보는 기술을 취재합니다.' }
   ];
   var SECTIONS = SEC.map(function (s) { return s.n; });
   function normSec(s) {
     s = String(s || '').trim();
     for (var i = 0; i < SEC.length; i++) { if (SEC[i].n === s || SEC[i].old.indexOf(s) > -1) return SEC[i].n; }
-    return SEC[SEC.length - 1].n;
+    return '사회 · 소통';
   }
+  function secSty(s) { for (var i = 0; i < SEC.length; i++) if (SEC[i].n === s) return ' style="--sc:' + SEC[i].c + ';--st:' + SEC[i].t + '"'; return ''; }
   function secDesc(s) { for (var i = 0; i < SEC.length; i++) if (SEC[i].n === s) return SEC[i].d; return ''; }
 
   var ONLINE = !!(CONFIG.firebase.apiKey && CONFIG.firebase.projectId);
@@ -261,8 +254,19 @@
   function mkQS(o) { return Object.keys(o).filter(function (k) { return o[k] !== '' && o[k] != null; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&'); }
 
   /* ===== Firestore REST ===== */
-  var admin = null;
-  try { admin = JSON.parse(sessionStorage.getItem('quvia-news-admin') || 'null'); if (admin && Date.now() > admin.exp) admin = null; } catch (e) {}
+  var keepAuth = false; /* 댓글 규칙이 아직 없을 때의 403 으로 로그아웃되지 않게 */
+  var admin = null, AKEY = 'quvia-news-admin';
+  try { admin = JSON.parse(localStorage.getItem(AKEY) || 'null'); if (admin && !admin.refresh && Date.now() > admin.exp) admin = null; } catch (e) {}
+  function saveAdmin() { try { if (admin) localStorage.setItem(AKEY, JSON.stringify(admin)); else localStorage.removeItem(AKEY); } catch (e) {} }
+  function clearAdmin() { admin = null; saveAdmin(); try { sessionStorage.removeItem(AKEY); } catch (e) {} }
+  async function refreshAuth() {
+    if (!admin || !admin.refresh) return false;
+    try {
+      var r = await fetch((CONFIG.firebase.authHost || 'https://securetoken.googleapis.com') + '/v1/token?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(admin.refresh) });
+      if (!r.ok) return false;
+      var j = await r.json(); admin = { token: j.id_token, refresh: j.refresh_token || admin.refresh, exp: Date.now() + (parseInt(j.expires_in || '3600', 10) - 120) * 1000 }; saveAdmin(); return true;
+    } catch (e) { return false; }
+  }
   function toFields(o) { var f = {}; Object.keys(o).forEach(function (k) { var v = o[k]; f[k] = typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v == null ? '' : v) }; }); return f; }
   function fromDoc(d) {
     var o = { id: decodeURIComponent(d.name.split('/').pop()) }, f = d.fields || {};
@@ -270,11 +274,18 @@
     if (d.name.indexOf('/' + CONFIG.collection + '/') > -1) o.section = normSec(o.section);
     return o;
   }
-  async function api(url, opt, needAdmin) {
+  async function api(url, opt, needAdmin, retried) {
     opt = opt || {}; opt.headers = opt.headers || {};
-    if (needAdmin) { if (!admin) throw new Error('auth'); opt.headers.Authorization = 'Bearer ' + admin.token; }
+    if (needAdmin) {
+      if (!admin) throw new Error('auth');
+      if (Date.now() > admin.exp - 30000) await refreshAuth();
+      if (!admin) throw new Error('auth');
+      opt.headers.Authorization = 'Bearer ' + admin.token;
+    }
     var r = await fetch(url, opt);
-    if (r.status === 401 || (r.status === 403 && needAdmin)) { if (needAdmin) { admin = null; try { sessionStorage.removeItem('quvia-news-admin'); } catch (e) {} } throw new Error(needAdmin ? 'auth' : 'rules'); }
+    if (needAdmin && (r.status === 401 || r.status === 403) && !retried && admin && admin.refresh && await refreshAuth()) return api(url, opt, needAdmin, true);
+    if (r.status === 403 && needAdmin && keepAuth) throw new Error('rules');
+    if (r.status === 401 || (r.status === 403 && needAdmin)) { if (needAdmin) clearAdmin(); throw new Error(needAdmin ? 'auth' : 'rules'); }
     if (r.status === 403) throw new Error('rules');
     if (r.status === 404) return null;
     if (!r.ok) throw new Error('http ' + r.status);
@@ -296,34 +307,49 @@
   async function signIn(email, pw) {
     var r = await fetch(AUTH + '/v1/accounts:signInWithPassword?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pw, returnSecureToken: true }) });
     if (!r.ok) throw new Error('login');
-    var j = await r.json(); admin = { token: j.idToken, exp: Date.now() + (parseInt(j.expiresIn || '3600', 10) - 120) * 1000 };
-    try { sessionStorage.setItem('quvia-news-admin', JSON.stringify(admin)); } catch (e) {}
+    var j = await r.json(); admin = { token: j.idToken, refresh: j.refreshToken || '', exp: Date.now() + (parseInt(j.expiresIn || '3600', 10) - 120) * 1000 };
+    saveAdmin();
   }
 
-  /* ===== 조회수 ===== */
-  var stats = {}, statsOk = false;
+  /* ===== 조회수 · 좋아요 · 댓글 수 ===== */
+  var stats = {}, statsOk = false, cmCount = {}, cmOk = false;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   async function loadStats() {
     stats = {}; statsOk = false; if (!ONLINE) return;
     try {
       var tok = '', n = 0;
       do {
         var r = await api(BASE + '/' + CONFIG.statsCol + '?pageSize=300&key=' + KEY + (tok ? '&pageToken=' + encodeURIComponent(tok) : ''));
-        if (r && r.documents) r.documents.forEach(function (d) { var o = fromDoc(d); stats[o.id] = o.views || 0; });
+        if (r && r.documents) r.documents.forEach(function (d) { var o = fromDoc(d); stats[o.id] = { v: o.views || 0, l: o.likes || 0 }; });
         tok = r && r.nextPageToken || ''; n++;
       } while (tok && n < 10);
       statsOk = true;
     } catch (e) { statsOk = false; }
   }
-  function withViews(list) { list.forEach(function (a) { a.views = stats[a.id] || 0; }); return list; }
+  async function loadCm() {
+    cmCount = {}; cmOk = false; if (!ONLINE) return;
+    try { (await qCol(CONFIG.commentCol, [{ f: 'approved', v: true }], ['articleId'], false)).forEach(function (c) { cmCount[c.articleId] = (cmCount[c.articleId] || 0) + 1; }); cmOk = true; } catch (e) { cmOk = false; }
+  }
+  function withViews(list) { list.forEach(function (a) { var s = stats[a.id] || {}; a.views = s.v || 0; a.likes = s.l || 0; a.cc = cmCount[a.id] || 0; }); return list; }
+  async function bump(id, field) {
+    await api(BASE + ':commit?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: [{ update: { name: ROOT + '/' + CONFIG.statsCol + '/' + encodeURIComponent(id), fields: {} }, updateMask: { fieldPaths: [] }, updateTransforms: [{ fieldPath: field, increment: { integerValue: '1' } }] }] }) });
+    var s = stats[id] || (stats[id] = { v: 0, l: 0 }); s[field === 'views' ? 'v' : 'l']++;
+  }
+  /* 같은 컴퓨터·휴대폰(브라우저)에서는 기사마다 조회수 1번, 좋아요 1번만 올라갑니다 */
   async function recordView(a) {
     if (!ONLINE || admin || !a || a._pv) return;
-    var k = 'qv-' + a.id;
-    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
-    try {
-      await api(BASE + ':commit?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: [{ update: { name: ROOT + '/' + CONFIG.statsCol + '/' + encodeURIComponent(a.id), fields: {} }, updateMask: { fieldPaths: [] }, updateTransforms: [{ fieldPath: 'views', increment: { integerValue: '1' } }] }] }) });
-      stats[a.id] = (stats[a.id] || 0) + 1; a.views = stats[a.id];
-      var s = $('#vw'); if (s) s.textContent = '조회 ' + a.views;
-    } catch (e) {}
+    var k = 'qv-v-' + a.id; if (lsGet(k)) return; lsSet(k, '1');
+    try { await bump(a.id, 'views'); a.views = stats[a.id].v; var s = $('#vw'); if (s) s.textContent = '조회 ' + a.views; } catch (e) {}
+  }
+  var liking = false;
+  async function likeArticle(a) {
+    if (!ONLINE || !a || a._pv) return; var k = 'qv-l-' + a.id;
+    if (lsGet(k)) { toast('이미 좋아요를 눌렀어요'); return; }
+    if (liking) return; liking = true;
+    try { await bump(a.id, 'likes'); lsSet(k, '1'); a.likes = stats[a.id].l; var b = $('#like'); if (b) { b.classList.add('on'); b.innerHTML = '♥ 좋아요 <span id="lk">' + a.likes + '</span>'; } toast('좋아요를 눌렀어요'); }
+    catch (e) { toast('지금은 좋아요를 누를 수 없어요'); }
+    liking = false;
   }
 
   /* ===== 샘플(서버 미연결 시 · 편집실의 [샘플 넣기]) ===== */
@@ -350,29 +376,29 @@
     if (loaded && !force) return;
     loadErr = '';
     if (!ONLINE) { news = sampleNews(); loaded = true; return; }
-    try { news = await query(true); await loadStats(); withViews(news); loaded = true; }
+    try { news = await query(true); await loadStats(); await loadCm(); withViews(news); loaded = true; }
     catch (e) { loadErr = e.message === 'rules' ? 'rules' : 'net'; news = []; }
   }
   function editions() { var s = {}; news.forEach(function (a) { if (a.edition) s[a.edition] = (s[a.edition] || '') < (a.createdAt || '') ? (a.createdAt || '') : s[a.edition]; }); return Object.keys(s).sort(function (a, b) { return s[b].localeCompare(s[a]); }); }
   function inEd() { return sortNews(news.filter(function (a) { return !edition || a.edition === edition; })); }
 
   /* ===== 화면 조각 ===== */
+  var curQ = {}, curPath = '';
   function thumb(a) { return '<div class="ph">' + (okImg(a.thumb) ? '<img src="' + a.thumb + '" alt="">' : '<div class="noimg">' + ICON + '</div>') + '</div>'; }
   function tags(a) { return (a.video ? '<span class="tag v">영상</span>' : ''); }
   function href(a) { return '#/a/' + encodeURIComponent(a.id); }
   function byline(a) { return esc(a.reporter) + ' 기자' + (a.grade ? ' (' + esc(a.grade) + ')' : ''); }
-  function vtxt(a) { return statsOk ? ' · 조회 ' + (a.views || 0) : ''; }
-  function card(a) { return '<a class="card" href="' + href(a) + '">' + thumb(a) + '<div class="cb"><div class="kick">' + esc(a.section) + '</div><h3 class="serif">' + esc(a.title) + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') + '<div class="meta">' + byline(a) + ' · ' + fmt(a.createdAt) + vtxt(a) + ' ' + tags(a) + '</div></div></a>'; }
+  function counts(a) { var t = []; if (statsOk) t.push('조회 ' + (a.views || 0), '♥ ' + (a.likes || 0)); if (cmOk) t.push('댓글 ' + (a.cc || 0)); return t.length ? '<div class="ct">' + t.join(' · ') + '</div>' : ''; }
+  function card(a) { return '<a class="card" href="' + href(a) + '"' + secSty(a.section) + '>' + thumb(a) + '<h3>' + esc(a.title) + '</h3><p>' + esc(a.subtitle) + '</p><div class="ft"><span>' + fmt(a.createdAt) + ' · ' + byline(a) + ' ' + tags(a) + '</span><b>' + esc(a.section) + '</b></div>' + counts(a) + '</a>'; }
+  function yearsOf(list) { var s = {}; list.forEach(function (a) { var y = yOf(a); if (y) s[y] = 1; }); return Object.keys(s).map(Number).sort(function (a, b) { return b - a; }); }
 
   function drawNav(main, sec) {
-    var L = [['home', '#/', '홈'], ['all', '#/all', '전체 기사'], ['archive', '#/archive', '연 · 월별 보관함']];
-    if (CONFIG.showRanking) L.push(['rank', '#/rank', '기자단 · 랭킹']);
-    $('#nav1').innerHTML = L.map(function (x) { return '<a href="' + x[1] + '" class="' + (main === x[0] ? 'on' : '') + '">' + x[2] + '</a>'; }).join('');
-    $('#nav2').innerHTML = SECTIONS.map(function (s) { var has = news.some(function (a) { return a.section === s; }); return '<a href="#/s/' + encodeURIComponent(s) + '" class="' + (sec === s ? 'on' : '') + (has ? '' : ' z') + '">' + esc(s) + '</a>'; }).join('');
-    $('#nav2wrap').style.display = main === 'edit' ? 'none' : '';
-    var eds = editions(), slot = $('#edslot');
-    slot.innerHTML = (eds.length > 1 && main === 'none') ? '<select id="edSel" aria-label="호 선택">' + eds.map(function (e) { return '<option' + (e === edition ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('') + '</select>' : '';
-    var sel = $('#edSel'); if (sel) sel.onchange = function () { edition = sel.value; route(); };
+    var box = $('#navbox'), ys = $('#ysel');
+    if (main === 'edit') { box.className = 'nav one'; $('#nav').innerHTML = '<a href="#/">← 신문으로</a><a href="#/edit" style="font-weight:900">편집실</a>'; ys.innerHTML = ''; return; }
+    box.className = 'nav';
+    $('#nav').innerHTML = SEC.map(function (x) { return '<a href="#/s/' + encodeURIComponent(x.n) + '"' + secSty(x.n) + (sec === x.n ? ' class="on"' : '') + '>' + esc(x.n) + '</a>'; }).join('');
+    var y = yearsOf(news), mo = ''; for (var i = 1; i <= 12; i++) mo += '<option value="' + i + '"' + (+curQ.m === i ? ' selected' : '') + '>' + i + '월</option>';
+    ys.innerHTML = '<select data-f="y" aria-label="연도"><option value="">연도</option>' + y.map(function (v) { return '<option value="' + v + '"' + (+curQ.y === v ? ' selected' : '') + '>' + v + '년</option>'; }).join('') + '</select><select data-f="m" aria-label="월"><option value="">월</option>' + mo + '</select>';
   }
   function problem() {
     if (loadErr === 'rules') return '<div class="empty">기사를 불러올 수 없어요.<br>관리자: Firestore 규칙에 <b>quvia_news</b> 블록이 게시됐는지 확인해 주세요.</div>';
@@ -380,110 +406,66 @@
     return '';
   }
 
-  /* ----- 기자 집계 · 랭킹 ----- */
+  /* ----- 기자 집계 · 랭킹 (조회수 → 댓글 → 좋아요) ----- */
   function reporters(list) {
     var m = {};
-    list.forEach(function (a) { var k = String(a.reporter || '').trim() || '기자'; var r = m[k] || (m[k] = { name: k, grade: '', n: 0, v: 0, top: null }); r.n++; r.v += a.views || 0; if (a.grade) r.grade = a.grade; if (!r.top || (a.views || 0) > (r.top.views || 0)) r.top = a; });
+    list.forEach(function (a) { var k = String(a.reporter || '').trim() || '기자'; var r = m[k] || (m[k] = { name: k, grade: '', n: 0, v: 0, c: 0, l: 0 }); r.n++; r.v += a.views || 0; r.c += a.cc || 0; r.l += a.likes || 0; if (a.grade) r.grade = a.grade; });
     return Object.keys(m).map(function (k) { return m[k]; });
   }
-  function ranked(arr, key, key2) {
-    var s = arr.slice().sort(function (a, b) { return (b[key] - a[key]) || ((b[key2] || 0) - (a[key2] || 0)) || a.name.localeCompare(b.name); }), rk = 0;
+  function ranked(arr, key) {
+    var pri = { v: ['v', 'c', 'l'], c: ['c', 'v', 'l'], l: ['l', 'v', 'c'], n: ['n', 'v', 'c'] }[key] || [key];
+    var s = arr.slice().sort(function (a, b) { for (var i = 0; i < pri.length; i++) { if (b[pri[i]] !== a[pri[i]]) return b[pri[i]] - a[pri[i]]; } return a.name.localeCompare(b.name); }), rk = 0;
     s.forEach(function (x, i) { if (i === 0 || s[i - 1][key] !== x[key]) rk = i + 1; x.rk = rk; });
     return s;
   }
-  function rankTable(rows, label, unit, key) {
-    if (!rows.length) return '<div class="empty">아직 집계할 기사가 없어요.</div>';
-    return '<table class="rk"><thead><tr><th>순위</th><th style="text-align:left">기자</th><th style="text-align:right">' + label + '</th></tr></thead><tbody>' + rows.map(function (r) {
-      return '<tr class="' + (r.rk === 1 ? 'g1' : '') + '"><td class="no">' + r.rk + '</td><td><a href="#/all?r=' + encodeURIComponent(r.name) + '"><b>' + esc(r.name) + '</b></a> <small>' + esc(r.grade) + '</small></td><td class="v">' + r[key] + unit + '</td></tr>';
-    }).join('') + '</tbody></table>';
+  var RTABS = [['v', '조회수', '회'], ['c', '댓글', '개'], ['l', '♥ 좋아요', '개']];
+  function rankOk(k) { return k === 'c' ? cmOk : (k === 'n' ? true : statsOk); }
+  function rankRows(list, key, limit) {
+    if (!rankOk(key)) return '<div class="note" style="margin-top:10px">이 순위는 관리자가 규칙을 게시하면 집계가 시작돼요.</div>';
+    var rows = ranked(reporters(list), key).filter(function (r) { return key === 'n' || r[key] > 0; });
+    if (limit) rows = rows.slice(0, limit);
+    if (!rows.length) return '<div class="meta" style="padding:14px 2px">아직 집계된 기록이 없어요.</div>';
+    var unit = key === 'n' ? '편' : (RTABS.filter(function (t) { return t[0] === key; })[0] || [0, 0, ''])[2];
+    return '<ol class="rl">' + rows.map(function (r) { return '<li class="' + (r.rk === 1 ? 'g1' : '') + '"><span class="n">' + r.rk + '</span><a href="#/rank?r=' + encodeURIComponent(r.name) + '"><b>' + esc(r.name) + '</b><small>' + esc(r.grade) + '</small></a><span class="v">' + r[key] + unit + '</span></li>'; }).join('') + '</ol>';
   }
-  function popular(list, n) { return list.filter(function (a) { return (a.views || 0) > 0; }).sort(function (a, b) { return (b.views || 0) - (a.views || 0) || (b.createdAt || '').localeCompare(a.createdAt || ''); }).slice(0, n); }
-
-  /* ----- 홈 ----- */
-  function viewHome() {
-    var h = viewAll({});
-    drawNav('home', '');
-    return h.replace('<div class="crumb"><a href="#/">홈</a> › 전체 기사</div>', '');
-  }
-  function viewSection(s) {
-    drawNav('', s);
-    var list = byDate(news.filter(function (a) { return a.section === s; })), p = problem();
-    if (p) return p;
-    return '<div class="crumb"><a href="#/">홈</a> › ' + esc(s) + '</div><div class="secttl" style="margin-top:8px"><h2 class="serif">' + esc(s) + '</h2><span class="meta" style="margin:0">' + list.length + '편</span></div><p class="meta" style="margin:-6px 0 16px">' + esc(secDesc(s)) + '</p>' + (list.length ? '<div class="cards">' + list.map(card).join('') + '</div>' : '<div class="empty">이 분야의 기사가 아직 없어요.</div>');
+  var rtab = 'v';
+  function rankBox() {
+    var list = applyFilter(news, { y: curQ.y, m: curQ.m });
+    return '<aside class="rbox" id="rbox"><h2>기자단 랭킹 TOP 5</h2><div class="rtabs">' + RTABS.map(function (t) { return '<button type="button" data-rt="' + t[0] + '" class="' + (rtab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' + rankRows(list, rtab, 5) + '<p class="rnote">기자가 쓴 기사들의 조회수·댓글·좋아요를 합쳐서 순위를 매겨요. 같은 컴퓨터나 휴대폰에서는 기사마다 조회수와 좋아요가 한 번만 올라가요.</p><div style="margin-top:10px"><a class="btn" href="#/rank">전체 순위 보기</a></div></aside>';
   }
 
-  /* ----- 필터 · 전체 기사(카드) ----- */
-  function yearsOf(list) { var s = {}; list.forEach(function (a) { var y = yOf(a); if (y) s[y] = 1; }); return Object.keys(s).map(Number).sort(function (a, b) { return b - a; }); }
-  function optHTML(items, cur, allLabel) { return '<option value="">' + allLabel + '</option>' + items.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (String(v[0]) === String(cur) ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join(''); }
-  function filterBar(base, q, withExtra) {
-    var ys = yearsOf(news).map(function (y) { return [y, y + '년']; }), ms = []; for (var i = 1; i <= 12; i++) ms.push([i, i + '월']);
-    var rs = reporters(news).map(function (r) { return r.name; }).sort().map(function (n) { return [n, n]; });
-    var h = '<div class="flt" data-base="' + base + '"><div><label>연도</label><select data-f="y">' + optHTML(ys, q.y, '전체') + '</select></div><div><label>월</label><select data-f="m">' + optHTML(ms, q.m, '전체') + '</select></div>';
-    if (withExtra) h += '<div><label>분야</label><select data-f="s">' + optHTML(SECTIONS.map(function (s) { return [s, s]; }), q.s, '전체') + '</select></div><div><label>기자</label><select data-f="r">' + optHTML(rs, q.r, '전체') + '</select></div><div><label>정렬</label><select data-f="o"><option value="">최신순</option><option value="v"' + (q.o === 'v' ? ' selected' : '') + '>조회수순</option></select></div>';
-    if (q.t) h += '<input type="hidden" data-f="t" value="' + esc(q.t) + '">';
-    return h + '</div>';
-  }
+  /* ----- 기사 카드 화면 (홈 · 분야) ----- */
   function applyFilter(list, q) {
     return list.filter(function (a) { return (!q.y || yOf(a) === +q.y) && (!q.m || mOf(a) === +q.m) && (!q.s || a.section === q.s) && (!q.r || String(a.reporter || '').trim() === q.r); });
-  }
-  function monthChips(q, list) {
-    var y = q.y || (yearsOf(news)[0] || ''); if (!y) return '';
-    var cnt = {}; list.forEach(function (a) { if (yOf(a) === +y) cnt[mOf(a)] = (cnt[mOf(a)] || 0) + 1; });
-    var base = Object.assign({}, q, { y: y }); delete base.m;
-    var h = '<div class="chips"><a class="' + (!q.m ? 'on' : '') + '" href="#/all?' + mkQS(base) + '">' + y + '년 전체</a>';
-    for (var i = 1; i <= 12; i++) { var c = cnt[i] || 0; h += '<a class="' + (+q.m === i ? 'on' : '') + (c ? '' : ' z') + '" href="#/all?' + mkQS(Object.assign({}, base, { m: i })) + '">' + i + '월 (' + c + ')</a>'; }
-    return h + '</div>';
   }
   var PAGE = 12, shown = PAGE, allList = [];
   function gridHTML() {
     var xs = allList.slice(0, shown);
-    return '<div class="cards">' + xs.map(card).join('') + '</div>' + (allList.length > shown ? '<div class="acts" style="justify-content:center"><button class="btn pri" type="button" data-more="1">기사 ' + Math.min(PAGE, allList.length - shown) + '편 더 보기 (' + shown + '/' + allList.length + ')</button></div>' : '');
+    return '<div class="cards">' + xs.map(card).join('') + '</div>' + (allList.length > shown ? '<button class="more" type="button" data-more="1">더보기 (' + shown + '/' + allList.length + ')</button>' : '');
   }
-  function viewAll(q) {
-    drawNav('all', '');
+  function viewGrid(sec) {
+    drawNav('home', sec || '');
     var p = problem(); if (p) return p;
-    if (!q.y && !q.m && !q.s && !q.r && !q.o) { /* 기본: 최신 연도 전체 */ }
-    var list = applyFilter(news, q), t = [];
-    if (q.y) t.push(q.y + '년'); if (q.m) t.push(q.m + '월'); if (q.s) t.push(q.s); if (q.r) t.push(q.r + ' 기자');
-    var ttl = (t.length ? t.join(' ') + ' ' : '') + '전체 기사';
-    list = q.o === 'v' ? list.slice().sort(function (a, b) { return (b.views || 0) - (a.views || 0) || (b.createdAt || '').localeCompare(a.createdAt || ''); }) : byDate(list);
+    var q = Object.assign({}, curQ, { s: sec || '' }), list = sortNews(applyFilter(news, q)), t = [];
+    if (q.y) t.push(q.y + '년'); if (q.m) t.push(q.m + '월');
+    var ttl = sec ? sec : '전체 기사', sub = (t.length ? t.join(' ') + ' · ' : '') + list.length + '편';
     allList = list; shown = PAGE;
-    return '<div class="crumb"><a href="#/">홈</a> › 전체 기사</div><div class="secttl" style="margin-top:8px"><h2 class="serif">' + esc(ttl) + '</h2><span class="meta" style="margin:0">' + list.length + '편</span></div>' + filterBar('all', q, true) + monthChips(q, applyFilter(news, { s: q.s, r: q.r })) + '<div id="grid">' + (list.length ? gridHTML() : '<div class="empty">조건에 맞는 기사가 없어요.</div>') + '</div>';
-  }
-
-  /* ----- 보관함 ----- */
-  function viewArchive() {
-    drawNav('archive', '');
-    var p = problem(); if (p) return p;
-    var ys = yearsOf(news), h = '<div class="crumb"><a href="#/">홈</a> › 연 · 월별 보관함</div><div class="secttl" style="margin-top:8px"><h2 class="serif">연 · 월별 보관함</h2><span class="meta" style="margin:0">총 ' + news.length + '편</span></div>';
-    if (!ys.length) return h + '<div class="empty">아직 보관된 기사가 없어요.</div>';
-    ys.forEach(function (y) {
-      var cnt = {}, tot = 0; news.forEach(function (a) { if (yOf(a) === y) { cnt[mOf(a)] = (cnt[mOf(a)] || 0) + 1; tot++; } });
-      h += '<h3 class="serif" style="color:var(--navy);margin:20px 0 8px"><a href="#/all?y=' + y + '">' + y + '년</a> <small style="font-weight:400;color:var(--mute);font-size:14px">' + tot + '편</small></h3><div class="arch">';
-      for (var m = 1; m <= 12; m++) h += '<a class="' + (cnt[m] ? '' : 'z') + '" href="#/all?y=' + y + '&m=' + m + '">' + m + '월<small>' + (cnt[m] || 0) + '편</small></a>';
-      h += '</div>';
-    });
-    var rs = ranked(reporters(news), 'n', 'v');
-    h += '<div class="secttl"><h2 class="serif">기자별 보기</h2></div><div class="chips">' + rs.map(function (r) { return '<a href="#/all?r=' + encodeURIComponent(r.name) + '">' + esc(r.name) + (r.grade ? ' (' + esc(r.grade) + ')' : '') + ' · ' + r.n + '편</a>'; }).join('') + '</div>';
-    var sc = SECTIONS.map(function (s) { return [s, news.filter(function (a) { return a.section === s; }).length]; });
-    h += '<div class="secttl"><h2 class="serif">분야별 보기</h2></div><div class="chips">' + sc.map(function (x) { return '<a class="' + (x[1] ? '' : 'z') + '" href="#/all?s=' + encodeURIComponent(x[0]) + '">' + esc(x[0]) + ' · ' + x[1] + '편</a>'; }).join('') + '</div>';
+    var h = '<div class="home"><section><div class="secttl"><h2>' + esc(ttl) + '</h2><span class="cnt">' + esc(sub) + '</span></div>' + (sec ? '<p class="meta" style="margin:-6px 0 12px">' + esc(secDesc(sec)) + '</p>' : '') + '<div id="grid">' + (list.length ? gridHTML() : '<div class="empty">조건에 맞는 기사가 없어요.</div>') + '</div></section>' + rankBox() + '</div>';
     return h;
   }
+  function viewHome() { return viewGrid(''); }
+  function viewSection(s) { return viewGrid(s); }
 
-  /* ----- 기자단 랭킹 ----- */
-  function viewRank(q) {
-    drawNav('rank', '');
-    var p = problem(); if (p) return p;
-    if (!CONFIG.showRanking) return '<div class="empty">준비 중입니다.</div>';
-    var t = q.t || 'n', list = applyFilter(news, { y: q.y, m: q.m }), rs = reporters(list), per = (q.y ? q.y + '년 ' : '') + (q.m ? q.m + '월 ' : '');
-    var tabs = [['n', '기사 수 랭킹'], ['v', '조회수 랭킹'], ['a', '인기 기사 TOP']];
-    var h = '<div class="crumb"><a href="#/">홈</a> › 기자단 · 랭킹</div><div class="secttl" style="margin-top:8px"><h2 class="serif">' + esc(per) + '기자단 랭킹</h2><span class="meta" style="margin:0">기자 ' + rs.length + '명 · 기사 ' + list.length + '편</span></div>';
-    h += '<div class="tabs">' + tabs.map(function (x) { return '<a class="' + (t === x[0] ? 'on' : '') + '" href="#/rank?' + mkQS({ t: x[0], y: q.y, m: q.m }) + '">' + x[1] + '</a>'; }).join('') + '</div>' + filterBar('rank', q, false);
-    if (t !== 'n' && !statsOk) return h + '<div class="note">조회수 집계는 관리자가 조회수 규칙을 게시하면 시작돼요.</div>';
-    if (t === 'n') h += rankTable(ranked(rs, 'n', 'v'), '올린 기사', '편', 'n');
-    else if (t === 'v') h += rankTable(ranked(rs, 'v', 'n'), '누적 조회수', '회', 'v');
-    else { var pop = popular(list, 20); h += pop.length ? '<table class="rk"><thead><tr><th>순위</th><th style="text-align:left">기사</th><th style="text-align:right">조회수</th></tr></thead><tbody>' + pop.map(function (a, i) { var rk = i && pop[i - 1].views === a.views ? '' : i + 1; return '<tr class="' + (i === 0 ? 'g1' : '') + '"><td class="no">' + (rk || '·') + '</td><td><a href="' + href(a) + '"><b class="serif">' + esc(a.title) + '</b></a><br><small>' + esc(a.section) + ' · ' + byline(a) + '</small></td><td class="v">' + a.views + '회</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">아직 조회 기록이 없어요.</div>'; }
-    return h + '<p class="meta" style="margin-top:14px">조회수는 같은 브라우저에서 한 기사를 여러 번 열어도 한 번만 세어요. 기사 수는 게시된 기사 기준입니다.</p>';
+  /* ----- 기자단 랭킹 전체 ----- */
+  function viewRank() {
+    drawNav('home', ''); var p = problem(); if (p) return p;
+    var q = curQ, t = q.t || 'v', list = applyFilter(news, { y: q.y, m: q.m, r: q.r });
+    var tabs = RTABS.concat([['n', '기사 수', '편']]), per = (q.y ? q.y + '년 ' : '') + (q.m ? q.m + '월 ' : '');
+    var h = '<div class="crumb"><a href="#/">홈</a> › 기자단 랭킹</div><div class="secttl"><h2>' + esc(per) + '기자단 랭킹</h2><span class="cnt">조회수 · 댓글 · 좋아요 순</span></div>';
+    h += '<div class="tabs">' + tabs.map(function (x) { return '<a class="' + (t === x[0] ? 'on' : '') + '" href="#/rank?' + mkQS({ t: x[0], y: q.y, m: q.m }) + '">' + x[1] + '</a>'; }).join('') + '</div>';
+    if (q.r) h += '<p class="meta">' + esc(q.r) + ' 기자의 기사만 보고 있어요. <a href="#/rank?' + mkQS({ t: t, y: q.y, m: q.m }) + '" style="color:var(--green);font-weight:700">전체 보기</a></p><div class="cards">' + sortNews(list).map(card).join('') + '</div>';
+    else h += '<div style="max-width:720px">' + rankRows(applyFilter(news, { y: q.y, m: q.m }), t, 0) + '</div>';
+    return h + '<p class="rnote" style="margin-top:14px">같은 컴퓨터나 휴대폰에서는 기사마다 조회수와 좋아요가 한 번만 올라갑니다.</p>';
   }
 
   /* ----- 기사 ----- */
@@ -502,18 +484,18 @@
   }
   function articleHTML(a, preview) {
     var big = okImg(a.img) ? a.img : '', vid = a.video ? (embedSrc(a.video) ? 'emb' : (safeUrl(a.video) ? 'link' : '')) : '';
-    var h = '<article class="art"><div class="crumb"><a href="#/">홈</a> › <a href="#/s/' + encodeURIComponent(a.section) + '">' + esc(a.section) + '</a></div><h1 class="serif">' + esc(a.title) + '</h1>' + (a.subtitle ? '<p class="st serif">' + esc(a.subtitle) + '</p>' : '') +
+    var h = '<article class="art"' + secSty(a.section) + '><div class="crumb"><a href="#/">홈</a> › <a href="#/s/' + encodeURIComponent(a.section) + '">' + esc(a.section) + '</a></div><h1 class="serif">' + esc(a.title) + '</h1>' + (a.subtitle ? '<p class="st serif">' + esc(a.subtitle) + '</p>' : '') +
       '<div class="byl"><span>' + byline(a) + '</span><span>' + (a.edition ? esc(a.edition) + ' · ' : '') + fmt(a.createdAt || new Date().toISOString()) + (statsOk && !preview ? ' · <span id="vw">조회 ' + (a.views || 0) + '</span>' : '') + '</span></div>';
     h += '<figure class="' + (vid ? 'vid' : '') + '" id="fig"><div class="ph"' + (vid ? ' data-vid="1" role="button" tabindex="0" aria-label="사진을 누르면 영상 보기"' : '') + '>' + (big ? '<img src="' + big + '" alt="' + esc(a.caption) + '">' : '<div class="noimg">' + ICON + '</div>') +
       '<div class="tg">' + (a.ai ? '<span class="tag ai">AI가 만든 이미지</span>' : '') + (vid ? '<span class="tag v">사진을 누르면 영상</span>' : '') + '</div>' + (vid ? '<span class="play"></span>' : '') + '</div>' + (a.caption ? '<figcaption>' + esc(a.caption) + '</figcaption>' : '') + '</figure>';
     h += '<div class="txt">' + bodyHTML(a.body) + '</div>';
-    h += '<div class="endby"><b class="serif">' + byline(a) + '</b><span><button class="btn" id="share" type="button">기사 주소 복사</button></span></div>';
+    h += '<div class="endby"><b class="serif">' + byline(a) + '</b><span>' + (!preview && ONLINE ? '<button class="btn heart' + (lsGet('qv-l-' + a.id) ? ' on' : '') + '" id="like" type="button">♥ 좋아요 <span id="lk">' + (statsOk ? (a.likes || 0) : '') + '</span></button> ' : '') + '<button class="btn" id="share" type="button">기사 주소 복사</button></span></div>';
     if (!preview && CONFIG.allowComments) h += '<section class="cm" id="cm"></section>';
     return h + '</article>';
   }
   async function viewArticle(id) {
     var a = news.filter(function (x) { return x.id === id; })[0];
-    if (ONLINE) { try { var full = await getDoc(id, !!admin && !a); if (full && (full.published || admin)) { full.views = stats[id] || 0; a = full; } else if (!a) a = null; } catch (e) { if (!a) return problem() || '<div class="empty">기사를 불러오지 못했어요.</div>'; } }
+    if (ONLINE) { try { var full = await getDoc(id, !!admin && !a); if (full && (full.published || admin)) { withViews([full]); a = full; } else if (!a) a = null; } catch (e) { if (!a) return problem() || '<div class="empty">기사를 불러오지 못했어요.</div>'; } }
     if (!a) { drawNav('', ''); return '<div class="empty">기사를 찾을 수 없어요.<br><a href="#/" style="color:var(--blue);text-decoration:underline">첫 화면으로</a></div>'; }
     current = a; drawNav('', a.section);
     var list = byDate(news), i = list.map(function (x) { return x.id; }).indexOf(a.id), h = articleHTML(a);
@@ -546,11 +528,13 @@
       if ($('#chp').value) return;
       if (!nm) { m.textContent = '별명을 써 주세요.'; return; }
       if (tx.length < 2) { m.textContent = '댓글을 두 글자 이상 써 주세요.'; return; }
+      var ck = 'qv-c-' + a.id, nc = +lsGet(ck) || 0;
+      if (nc >= 3) { m.textContent = '한 기사에는 댓글을 세 번까지 남길 수 있어요.'; return; }
       var last = 0; try { last = +localStorage.getItem('qv-cm-last') || 0; } catch (x) {}
       if (Date.now() - last < 30000) { m.textContent = '잠시 뒤에 다시 남겨 주세요.'; return; }
       try {
         await api(BASE + '/' + CONFIG.commentCol + '?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: toFields({ articleId: a.id, name: nm, text: tx, createdAt: new Date().toISOString(), approved: false }) }) });
-        try { localStorage.setItem('qv-cm-last', String(Date.now())); } catch (x) {}
+        try { localStorage.setItem('qv-cm-last', String(Date.now())); } catch (x) {} lsSet(ck, String(nc + 1));
         $('#ct').value = ''; m.style.color = 'var(--navy)'; m.textContent = '댓글이 접수됐어요. 선생님이 확인하면 신문에 실려요.';
       } catch (x) { m.textContent = '댓글을 보내지 못했어요. 잠시 뒤에 다시 해 주세요.'; }
     };
@@ -562,13 +546,13 @@
     return '<div class="login box"><h2 class="serif" style="margin:0 0 4px;color:var(--navy)">편집실 로그인</h2><div class="hint" style="font-size:13px;color:var(--mute)">선생님(관리자)만 들어올 수 있어요.</div><form id="lf" class="frm"><label class="l">이메일</label><input type="email" id="lem" autocomplete="username"><label class="l">비밀번호</label><input type="password" id="lpw" autocomplete="current-password"><div class="msg" id="lmsg">' + esc(msg || '') + '</div><div class="acts"><button class="btn pri" type="submit">로그인</button><a class="btn" href="#/">신문 보기</a></div></form></div>';
   }
   async function viewEdit() {
-    drawNav('edit', ''); $('#nav1').innerHTML = '<a href="#/">← 신문으로</a><a class="on" href="#/edit">편집실</a>';
+    drawNav('edit', '');
     if (!ONLINE) return '<div class="empty">서버가 연결되지 않아 편집실을 쓸 수 없어요.</div>';
     if (!admin) return loginForm();
     if (editing) return formHTML();
     var cms = [], cmErr = false;
     try { edList = await query(false); } catch (e) { return e.message === 'auth' ? loginForm('로그인이 만료됐어요. 다시 로그인해 주세요.') : '<div class="empty">목록을 불러오지 못했어요. (' + esc(e.message) + ')</div>'; }
-    try { cms = await qCol(CONFIG.commentCol, [], null, true); } catch (e) { cmErr = true; }
+    keepAuth = true; try { cms = await qCol(CONFIG.commentCol, [], null, true); } catch (e) { cmErr = true; } keepAuth = false;
     await loadStats(); withViews(edList);
     edList = sortNews(edList);
     var pend = cms.filter(function (c) { return c.approved !== true; }).length;
@@ -578,13 +562,13 @@
       if (cmErr) return h + '<div class="note">댓글 규칙(quvia_news_comments)이 아직 게시되지 않았어요.</div>';
       var title = {}; edList.forEach(function (a) { title[a.id] = a.title; });
       cms.sort(function (x, y) { return (x.approved === true) - (y.approved === true) || (y.createdAt || '').localeCompare(x.createdAt || ''); });
-      return h + (cms.length ? '<div class="box" style="padding:0;overflow-x:auto"><table><thead><tr><th>상태</th><th>기사</th><th>별명</th><th>댓글</th><th>날짜</th><th></th></tr></thead><tbody>' + cms.map(function (c) {
+      return h + (cms.length ? '<div class="box" style="padding:0;overflow:hidden"><table><thead><tr><th>상태</th><th>기사</th><th>별명</th><th>댓글</th><th>날짜</th><th></th></tr></thead><tbody>' + cms.map(function (c) {
         return '<tr><td><span class="stt ' + (c.approved === true ? 'on' : 'off') + '">' + (c.approved === true ? '게시' : '대기') + '</span></td><td>' + esc(title[c.articleId] || '(삭제된 기사)') + '</td><td>' + esc(c.name) + '</td><td style="min-width:200px">' + esc(c.text) + '</td><td>' + fmt(c.createdAt) + '</td><td style="white-space:nowrap">' + (c.approved === true ? '' : '<button class="btn pri" data-ca="' + esc(c.id) + '">승인</button> ') + '<button class="btn dng" data-cd="' + esc(c.id) + '">삭제</button></td></tr>';
       }).join('') + '</tbody></table></div>' : '<div class="empty">아직 댓글이 없어요.</div>');
     }
     h += '<div class="note">기사를 쓰고 <b>게시</b>를 누르면 신문에 바로 나타납니다. <b>임시 저장</b>한 기사는 나만 볼 수 있어요.</div>';
-    h += edList.length ? '<div class="box" style="padding:0;overflow-x:auto"><table><thead><tr><th>상태</th><th>제목</th><th>분야</th><th>기자</th><th>호</th><th>조회</th><th></th></tr></thead><tbody>' + edList.map(function (a) {
-      return '<tr><td><span class="stt ' + (a.published ? 'on' : 'off') + '">' + (a.published ? '게시' : '임시') + '</span></td><td><b>' + esc(a.title) + '</b>' + (a.top ? ' <span class="tag v">톱</span>' : '') + '</td><td>' + esc(a.section) + '</td><td>' + esc(a.reporter) + (a.grade ? ' (' + esc(a.grade) + ')' : '') + '</td><td>' + esc(a.edition) + '</td><td>' + (a.views || 0) + '</td><td style="white-space:nowrap"><button class="btn" data-e="' + esc(a.id) + '">수정</button> <button class="btn dng" data-d="' + esc(a.id) + '">삭제</button></td></tr>';
+    h += edList.length ? '<div class="box" style="padding:0;overflow:hidden"><table><thead><tr><th>상태</th><th>제목</th><th>분야</th><th>기자</th><th>호</th><th>조회</th><th>♥</th><th></th></tr></thead><tbody>' + edList.map(function (a) {
+      return '<tr><td><span class="stt ' + (a.published ? 'on' : 'off') + '">' + (a.published ? '게시' : '임시') + '</span></td><td><b>' + esc(a.title) + '</b>' + (a.top ? ' <span class="tag v">톱</span>' : '') + '</td><td>' + esc(a.section) + '</td><td>' + esc(a.reporter) + (a.grade ? ' (' + esc(a.grade) + ')' : '') + '</td><td>' + esc(a.edition) + '</td><td>' + (a.views || 0) + '</td><td>' + (a.likes || 0) + '</td><td style="white-space:nowrap"><button class="btn" data-e="' + esc(a.id) + '">수정</button> <button class="btn dng" data-d="' + esc(a.id) + '">삭제</button></td></tr>';
     }).join('') + '</tbody></table></div>' : '<div class="empty">아직 기사가 없어요. [+ 새 기사 쓰기] 또는 [샘플 기사 넣기]를 눌러 보세요.</div>';
     return h;
   }
@@ -636,7 +620,8 @@
   /* ===== 라우터 ===== */
   var seq = 0;
   async function route() {
-    var my = ++seq, raw = location.hash.replace(/^#\/?/, ''), qi = raw.indexOf('?'), h = qi < 0 ? raw : raw.slice(0, qi), q = parseQS(qi < 0 ? '' : raw.slice(qi + 1)), p = h.split('/'), v = $('#view');
+    var my = ++seq, raw = location.hash.replace(/^#\/?/, ''), qi = raw.indexOf('?'), h = qi < 0 ? raw : raw.slice(0, qi), p = h.split('/'), v = $('#view');
+    curQ = parseQS(qi < 0 ? '' : raw.slice(qi + 1)); curPath = h;
     window.scrollTo(0, 0); document.title = '큐비아 어린이 신문';
     await load(!loaded);
     if (my !== seq) return;
@@ -645,9 +630,7 @@
     if (p[0] === 'edit') html = await viewEdit();
     else if (p[0] === 'a' && p[1]) html = await viewArticle(decodeURIComponent(p[1]));
     else if (p[0] === 's' && p[1]) html = viewSection(normSec(decodeURIComponent(p[1])));
-    else if (p[0] === 'all') html = viewAll(q);
-    else if (p[0] === 'archive') html = viewArchive();
-    else if (p[0] === 'rank') html = viewRank(q);
+    else if (p[0] === 'rank') html = viewRank();
     else html = viewHome();
     if (my !== seq) return;
     v.innerHTML = html;
@@ -658,7 +641,7 @@
     var q = function (id) { return $(id); };
     if (q('#lf')) q('#lf').onsubmit = async function (e) { e.preventDefault(); q('#lmsg').textContent = '로그인 중…'; try { await signIn(q('#lem').value.trim(), q('#lpw').value); route(); } catch (x) { q('#lmsg').textContent = '로그인하지 못했어요. 이메일과 비밀번호를 확인해 주세요.'; } };
     if (q('#newA')) q('#newA').onclick = function () { editing = { _new: true, id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title: '', subtitle: '', section: SECTIONS[0], edition: edition || CONFIG.defaultEdition, reporter: '', grade: '', body: '', caption: '', video: '', ai: true, top: false, img: '', thumb: '' }; route(); };
-    if (q('#out')) q('#out').onclick = function () { admin = null; try { sessionStorage.removeItem('quvia-news-admin'); } catch (e) {} route(); };
+    if (q('#out')) q('#out').onclick = function () { clearAdmin(); route(); };
     if (q('#imp')) {
       q('#imp').onclick = function () { q('#impf').click(); };
       q('#impf').onchange = async function () {
@@ -680,7 +663,7 @@
     $('#view').onclick = async function (e) {
       var tb = e.target.closest('[data-tab]'); if (tb) { e.preventDefault(); edTab = tb.dataset.tab; route(); return; }
       var b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.e) { try { var f = await getDoc(b.dataset.e, true); if (f) { delete f.views; editing = f; route(); } } catch (x) { toast('불러오지 못했어요'); } }
+      if (b.dataset.e) { try { var f = await getDoc(b.dataset.e, true); if (f) { delete f.views; editing = f; route(); } else toast('기사를 찾지 못했어요'); } catch (x) { if (x.message === 'auth') { toast('로그인이 풀렸어요. 다시 로그인해 주세요'); route(); } else toast('불러오지 못했어요 (' + x.message + ')'); } }
       else if (b.dataset.d) { if (confirm('이 기사를 완전히 지울까요?\n되돌릴 수 없어요.')) { try { await delDoc(b.dataset.d); try { await delDoc(b.dataset.d, CONFIG.statsCol); } catch (y) {} toast('지웠어요'); loaded = false; route(); } catch (x) { toast('지우지 못했어요'); } } }
       else if (b.dataset.ca) { try { var c = await api(BASE + '/' + CONFIG.commentCol + '/' + encodeURIComponent(b.dataset.ca) + '?key=' + KEY, {}, true); if (c) { var o = fromDoc(c); delete o.id; o.approved = true; await saveDoc(b.dataset.ca, o, CONFIG.commentCol); toast('댓글을 게시했어요'); route(); } } catch (x) { toast('처리하지 못했어요'); } }
       else if (b.dataset.cd) { if (confirm('이 댓글을 지울까요?')) { try { await delDoc(b.dataset.cd, CONFIG.commentCol); toast('지웠어요'); route(); } catch (x) { toast('지우지 못했어요'); } } }
@@ -701,11 +684,13 @@
     var ph = e.target.closest('[data-vid]'); if (ph) { if (current) openVideo(current); }
     if (e.target.id === 'share') { var u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('주소를 복사했어요'); }, function () { prompt('아래 주소를 복사하세요', u); }); }
     if (e.target.dataset && e.target.dataset.more) { shown += PAGE; var g = $('#grid'); if (g) g.innerHTML = gridHTML(); }
+    if (e.target.dataset && e.target.dataset.rt) { rtab = e.target.dataset.rt; var rb = $('#rbox'); if (rb) rb.outerHTML = rankBox(); }
+    if (e.target.closest && e.target.closest('#like') && current) likeArticle(current);
   });
   document.addEventListener('change', function (e) {
-    var s = e.target.closest('.flt select'); if (!s) return;
-    var box = s.closest('.flt'), o = {}; box.querySelectorAll('[data-f]').forEach(function (x) { o[x.dataset.f] = x.value; });
-    location.hash = '#/' + box.dataset.base + (mkQS(o) ? '?' + mkQS(o) : '');
+    var s = e.target.closest('#ysel select'); if (!s) return;
+    var o = Object.assign({}, curQ); $('#ysel').querySelectorAll('[data-f]').forEach(function (x) { o[x.dataset.f] = x.value; });
+    location.hash = '#/' + curPath + (mkQS(o) ? '?' + mkQS(o) : '');
   });
   $('#logo').onclick = function () { location.hash = '#/'; };
   $('#today').textContent = (function () { var d = new Date(); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + '일월화수목금토'[d.getDay()] + '요일'; })();
