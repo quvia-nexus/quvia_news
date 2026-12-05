@@ -561,6 +561,51 @@
   function loginForm(msg) {
     return '<div class="login box"><h2 class="serif" style="margin:0 0 4px;color:var(--navy)">편집실 로그인</h2><div class="hint" style="font-size:13px;color:var(--mute)">선생님(관리자)만 들어올 수 있어요.</div><form id="lf" class="frm"><label class="l">이메일</label><input type="email" id="lem" autocomplete="username"><label class="l">비밀번호</label><input type="password" id="lpw" autocomplete="current-password"><div class="msg" id="lmsg">' + esc(msg || '') + '</div><div class="acts"><button class="btn pri" type="submit">로그인</button><a class="btn" href="#/">신문 보기</a></div></form></div>';
   }
+  /* ===== 탐구보고서 작성소 → 기사로 불러오기 ===== */
+  var repMap = {};
+  var TT = { e1: 'AI와 함께하는 나의 하루', e2: '나를 알아보는 생활 실험실', e3: '작은 생명 관찰 연구소', e4: '우리 동네 발견 탐험대', e5: '시원하고 깨끗한 여름 만들기', e6: '안전을 돕는 똑똑한 발명', e7: '나의 질문이 작품이 되다',
+    m1: '우리 지역의 명소와 사람', m2: '데이터로 살펴보는 학습과 집중', m3: '생명을 이해하는 측정과 기술', m4: '모두를 위한 기술과 공간', m5: '지속가능한 에너지 시스템 설계', m6: '믿을 수 있는 AI의 조건', m7: '나의 관심 분야를 연구로 발전시키기' };
+  var RP = { e1: [['a1', '내가 찾은 AI'], ['a2', '하는 일'], ['a3', '편리한 점'], ['a4', '추가하면 좋을 내용'], ['a5', '나의 생각']],
+    m1: [['r1', '탐구 질문'], ['appName', '웹앱 이름'], ['appUser', '대상 사용자'], ['r5', '사실 확인 결과'], ['r6', '사용자 테스트'], ['r7', '결론과 한계']],
+    e: [['q', '내가 알고 싶은 것'], ['guess', '내 생각'], ['methodNote', '탐구 방법'], ['pic', '그림·사진 설명'], ['learn', '알게 된 점'], ['more', '더 궁금한 점'], ['feel', '나의 한 줄 소감']],
+    m: [['q', '탐구 질문'], ['bg', '탐구 배경'], ['hyp', '가설·예상'], ['methodNote', '탐구 방법'], ['g1', '탐구 방법 요약'], ['g2', '결과'], ['g3', '분석과 해석'], ['g4', '결론'], ['g5', '한계와 개선'], ['g6', '출처 목록'], ['g7', '산출물']] };
+  var SECKEY = [['집', '스마트홈'], ['학교', '에듀테크'], ['공부', '에듀테크'], ['교통', '모빌리티'], ['길', '모빌리티'], ['건강', '헬스케어'], ['먹거리', '푸드테크'], ['놀이', '문화'], ['취미', '문화'], ['안전', '안전'], ['환경', '환경'], ['마음', '사회'], ['관계', '사회'], ['반려', '펫테크'], ['동물', '펫테크'], ['식물', '펫테크']];
+  function secFromReport(rec) {
+    var d = rec.data || {}, t = String(d.picked || '') + ' ' + (Array.isArray(d.field) ? d.field.join(' ') : String(d.field || ''));
+    for (var i = 0; i < SECKEY.length; i++) if (t.indexOf(SECKEY[i][0]) > -1) { var r = SECTIONS.filter(function (n) { return n.indexOf(SECKEY[i][1]) === 0; })[0]; if (r) return r; }
+    return SECTIONS[0];
+  }
+  function articleFromReport(rec) {
+    var d = rec.data || {}, tid = rec.topicId || '', lv = tid.charAt(0), list = RP[tid] || RP[lv] || [], tt = TT[tid] || '탐구 보고서', parts = [];
+    var sv = function (k) { var v = d[k]; return typeof v === 'string' ? v.trim() : ''; };
+    list.forEach(function (f) { var v = sv(f[0]); if (v) parts.push('## ' + f[1] + '\n' + v); });
+    if (!list.length) Object.keys(d).forEach(function (k) { var v = sv(k); if (v) parts.push('## ' + k + '\n' + v); });
+    var title = '';
+    if (tid === 'e1') { var m = sv('a1').match(/내가 찾은\s*AI(?:는|은)?\s*(.+?)\s*(?:입니다|이에요|예요|이다|다)(?:[.!。\s]|$)/); title = m ? m[1].replace(/[.。]+$/, '').slice(0, 40) : ''; if (title) title += '를 취재했어요'; }
+    if (!title) title = (sv('q') || sv('r1') || tt).split(/\n/)[0].slice(0, 60);
+    return { _new: true, id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title: title, subtitle: ('「' + tt + '」 ' + (lv === 'e' ? '취재' : '탐구') + ' 보고서').slice(0, 120), section: secFromReport(rec), edition: edition || CONFIG.defaultEdition, reporter: rec.name || '', grade: rec.grade || '', body: parts.join('\n\n'), caption: '', video: '', ai: true, top: false, img: '', thumb: '' };
+  }
+  async function viewReports() {
+    var out = [], tok = '', n = 0;
+    try {
+      do {
+        var r = await api(BASE + '/quvia_reports?pageSize=300&key=' + KEY + (tok ? '&pageToken=' + encodeURIComponent(tok) : ''), {}, true);
+        (r && r.documents || []).forEach(function (d) {
+          var f = d.fields || {}, s = function (k) { return (f[k] && f[k].stringValue) || ''; }, data = {};
+          try { data = JSON.parse(s('json') || '{}'); } catch (e) {}
+          out.push({ docId: d.name.split('/').pop(), topicId: s('topicId'), name: s('name'), grade: s('grade'), submitted: !!(f.submitted && f.submitted.booleanValue), updatedAt: (f.updatedAt && f.updatedAt.timestampValue) || '', data: data });
+        });
+        tok = r && r.nextPageToken || ''; n++;
+      } while (tok && n < 10);
+    } catch (e) { return e.message === 'auth' ? loginForm('로그인이 만료됐어요. 다시 로그인해 주세요.') : '<div class="note">보고서를 불러오지 못했어요. (' + esc(e.message) + ')</div>'; }
+    repMap = {};
+    out.sort(function (a, b) { return (b.submitted - a.submitted) || (b.updatedAt || '').localeCompare(a.updatedAt || ''); });
+    out.forEach(function (x) { repMap[x.docId] = x; });
+    var h = '<div class="note">학생이 탐구보고서 작성소에 쓴 글을 기사 입력칸으로 가져와요. 가져온 뒤 <b>제목·이미지·기자 이름</b>을 확인하고 게시하세요. 보고서 원본은 그대로 남아요.</div>';
+    return h + (out.length ? '<div class="box" style="padding:0;overflow:hidden"><table><thead><tr><th>상태</th><th>이름</th><th>학년</th><th>주제</th><th>수정</th><th></th></tr></thead><tbody>' + out.map(function (x) {
+      return '<tr><td><span class="stt ' + (x.submitted ? 'on' : 'off') + '">' + (x.submitted ? '제출' : '작성 중') + '</span></td><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.grade) + '</td><td>' + esc(TT[x.topicId] || x.topicId) + '</td><td>' + fmt(x.updatedAt) + '</td><td style="white-space:nowrap"><button class="btn pri" data-rp="' + esc(x.docId) + '">기사로 불러오기</button></td></tr>';
+    }).join('') + '</tbody></table></div>' : '<div class="empty">저장된 탐구보고서가 아직 없어요.</div>');
+  }
   async function viewEdit() {
     drawNav('edit', '');
     if (!ONLINE) return '<div class="empty">서버가 연결되지 않아 편집실을 쓸 수 없어요.</div>';
@@ -573,7 +618,8 @@
     edList = sortNews(edList);
     var pend = cms.filter(function (c) { return c.approved !== true; }).length;
     var h = '<div class="ed-h"><h2 class="serif">편집실</h2><span><button class="btn pri" id="newA">+ 새 기사 쓰기</button> <button class="btn" id="imp">기사 파일 불러오기</button><input type="file" id="impf" accept=".json,application/json" hidden> <button class="btn" id="smp">샘플 기사 넣기</button> <button class="btn" id="out">로그아웃</button></span></div>';
-    h += '<div class="tabs"><a class="' + (edTab === 'a' ? 'on' : '') + '" href="#/edit" data-tab="a">기사 관리</a><a class="' + (edTab === 'c' ? 'on' : '') + '" href="#/edit" data-tab="c">댓글 관리' + (pend ? ' (확인 대기 ' + pend + ')' : '') + '</a></div>';
+    h += '<div class="tabs"><a class="' + (edTab === 'a' ? 'on' : '') + '" href="#/edit" data-tab="a">기사 관리</a><a class="' + (edTab === 'c' ? 'on' : '') + '" href="#/edit" data-tab="c">댓글 관리' + (pend ? ' (확인 대기 ' + pend + ')' : '') + '</a><a class="' + (edTab === 'r' ? 'on' : '') + '" href="#/edit" data-tab="r">탐구보고서 불러오기</a></div>';
+    if (edTab === 'r') return h + await viewReports();
     if (edTab === 'c') {
       if (cmErr) return h + '<div class="note">댓글 규칙(quvia_news_comments)이 아직 게시되지 않았어요.</div>';
       var title = {}; edList.forEach(function (a) { title[a.id] = a.title; });
@@ -681,6 +727,7 @@
       var tb = e.target.closest('[data-tab]'); if (tb) { e.preventDefault(); edTab = tb.dataset.tab; route(); return; }
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.e) { try { var f = await getDoc(b.dataset.e, true); if (f) { delete f.views; editing = f; route(); } else toast('기사를 찾지 못했어요'); } catch (x) { if (x.message === 'auth') { toast('로그인이 풀렸어요. 다시 로그인해 주세요'); route(); } else toast('불러오지 못했어요 (' + x.message + ')'); } }
+      else if (b.dataset.rp) { var rr = repMap[b.dataset.rp]; if (rr) { editing = articleFromReport(rr); edTab = 'a'; route(); } }
       else if (b.dataset.d) { if (confirm('이 기사를 완전히 지울까요?\n되돌릴 수 없어요.')) { try { await delDoc(b.dataset.d); try { await delDoc(b.dataset.d, CONFIG.statsCol); } catch (y) {} toast('지웠어요'); loaded = false; route(); } catch (x) { toast('지우지 못했어요'); } } }
       else if (b.dataset.ca) { try { var c = await api(BASE + '/' + CONFIG.commentCol + '/' + encodeURIComponent(b.dataset.ca) + '?key=' + KEY, {}, true); if (c) { var o = fromDoc(c); delete o.id; o.approved = true; await saveDoc(b.dataset.ca, o, CONFIG.commentCol); toast('댓글을 게시했어요'); route(); } } catch (x) { toast('처리하지 못했어요'); } }
       else if (b.dataset.cd) { if (confirm('이 댓글을 지울까요?')) { try { await delDoc(b.dataset.cd, CONFIG.commentCol); toast('지웠어요'); route(); } catch (x) { toast('지우지 못했어요'); } } }
