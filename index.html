@@ -38,7 +38,8 @@
   .nav.one a { border:0; padding:13px 26px; color:var(--ink); }
   select, input[type=text], input[type=email], input[type=password], input[type=url], textarea { font:inherit; font-size:15px; padding:8px 10px; border:1px solid var(--ink); border-radius:0; background:#fff; color:var(--ink); width:100%; }
   main { padding:26px 0 48px; min-height:60vh; }
-  .home { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:30px; align-items:start; }
+  .home { display:block; }
+  .rbox { margin-top:44px; max-width:760px; }
   .sbar { border-top:3px solid var(--ink); }
   .secttl { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 14px; padding-bottom:8px; border-bottom:1px solid var(--ink); flex-wrap:wrap; }
   .secttl h2 { margin:0; font-size:22px; color:var(--ink); }
@@ -61,6 +62,7 @@
   .card .ft { display:flex; justify-content:space-between; gap:8px; font-size:13px; color:var(--mute); margin-top:6px; }
   .card .ft b { color:var(--sc); font-weight:700; text-align:right; }
   .card .ct { font-size:12.5px; color:var(--mute); margin-top:4px; }
+  .card .sc { font-size:13px; font-weight:700; color:var(--sc); margin-top:2px; }
   .more { display:block; margin:30px auto 0; background:#000; color:#fff; border:0; padding:14px 58px; font-weight:700; font-size:16px; }
   .more:hover { background:#333; }
   .rbox { border-top:3px solid var(--ink); background:transparent; }
@@ -389,7 +391,7 @@
   function href(a) { return '#/a/' + encodeURIComponent(a.id); }
   function byline(a) { return esc(a.reporter) + ' 기자' + (a.grade ? ' (' + esc(a.grade) + ')' : ''); }
   function counts(a) { var t = []; if (statsOk) t.push('조회 ' + (a.views || 0), '♥ ' + (a.likes || 0)); if (cmOk) t.push('댓글 ' + (a.cc || 0)); return t.length ? '<div class="ct">' + t.join(' · ') + '</div>' : ''; }
-  function card(a) { return '<a class="card" href="' + href(a) + '"' + secSty(a.section) + '>' + thumb(a) + '<h3>' + esc(a.title) + '</h3><p>' + esc(a.subtitle) + '</p><div class="ft"><span>' + fmt(a.createdAt) + ' · ' + byline(a) + ' ' + tags(a) + '</span><b>' + esc(a.section) + '</b></div>' + counts(a) + '</a>'; }
+  function card(a) { return '<a class="card" href="' + href(a) + '"' + secSty(a.section) + '>' + thumb(a) + '<h3>' + esc(a.title) + '</h3><p>' + esc(a.subtitle) + '</p><div class="ft"><span>' + fmt(a.createdAt) + ' · ' + byline(a) + ' ' + tags(a) + '</span></div><div class="sc">' + esc(a.section) + '</div>' + counts(a) + '</a>'; }
   function yearsOf(list) { var s = {}; list.forEach(function (a) { var y = yOf(a); if (y) s[y] = 1; }); return Object.keys(s).map(Number).sort(function (a, b) { return b - a; }); }
 
   function drawNav(main, sec) {
