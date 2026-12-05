@@ -39,7 +39,9 @@
   select, input[type=text], input[type=email], input[type=password], input[type=url], textarea { font:inherit; font-size:15px; padding:8px 10px; border:1px solid var(--ink); border-radius:0; background:#fff; color:var(--ink); width:100%; }
   main { padding:26px 0 48px; min-height:60vh; }
   .home { display:block; }
-  .rbox { margin-top:44px; max-width:760px; }
+  .rbox { margin-top:44px; }
+  .rcols { display:grid; grid-template-columns:1fr 1fr; column-gap:48px; }
+  @media (max-width:760px) { .rcols { grid-template-columns:1fr; } }
   .sbar { border-top:3px solid var(--ink); }
   .secttl { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 14px; padding-bottom:8px; border-bottom:1px solid var(--ink); flex-wrap:wrap; }
   .secttl h2 { margin:0; font-size:22px; color:var(--ink); }
@@ -62,7 +64,7 @@
   .card .ft { display:flex; justify-content:space-between; gap:8px; font-size:13px; color:var(--mute); margin-top:6px; }
   .card .ft b { color:var(--sc); font-weight:700; text-align:right; }
   .card .ct { font-size:12.5px; color:var(--mute); margin-top:4px; }
-  .card .sc { font-size:13px; font-weight:700; color:var(--sc); margin-top:2px; }
+  .card .sc { font-size:13px; font-weight:700; color:var(--sc); margin-top:4px; display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
   .more { display:block; margin:30px auto 0; background:#000; color:#fff; border:0; padding:14px 58px; font-weight:700; font-size:16px; }
   .more:hover { background:#333; }
   .rbox { border-top:3px solid var(--ink); background:transparent; }
@@ -391,7 +393,7 @@
   function href(a) { return '#/a/' + encodeURIComponent(a.id); }
   function byline(a) { return esc(a.reporter) + ' 기자' + (a.grade ? ' (' + esc(a.grade) + ')' : ''); }
   function counts(a) { var t = []; if (statsOk) t.push('조회 ' + (a.views || 0), '♥ ' + (a.likes || 0)); if (cmOk) t.push('댓글 ' + (a.cc || 0)); return t.length ? '<div class="ct">' + t.join(' · ') + '</div>' : ''; }
-  function card(a) { return '<a class="card" href="' + href(a) + '"' + secSty(a.section) + '>' + thumb(a) + '<h3>' + esc(a.title) + '</h3><p>' + esc(a.subtitle) + '</p><div class="ft"><span>' + fmt(a.createdAt) + ' · ' + byline(a) + ' ' + tags(a) + '</span></div><div class="sc">' + esc(a.section) + '</div>' + counts(a) + '</a>'; }
+  function card(a) { return '<a class="card" href="' + href(a) + '"' + secSty(a.section) + '>' + thumb(a) + '<h3>' + esc(a.title) + '</h3><p>' + esc(a.subtitle) + '</p><div class="ft"><span>' + fmt(a.createdAt) + ' · ' + byline(a) + '</span></div><div class="sc">' + tags(a) + '<span>' + esc(a.section) + '</span></div>' + counts(a) + '</a>'; }
   function yearsOf(list) { var s = {}; list.forEach(function (a) { var y = yOf(a); if (y) s[y] = 1; }); return Object.keys(s).map(Number).sort(function (a, b) { return b - a; }); }
 
   function drawNav(main, sec) {
@@ -422,18 +424,20 @@
   }
   var RTABS = [['v', '조회수', '회'], ['c', '댓글', '개'], ['l', '♥ 좋아요', '개']];
   function rankOk(k) { return k === 'c' ? cmOk : (k === 'n' ? true : statsOk); }
-  function rankRows(list, key, limit) {
+  function rankRows(list, key, limit, split) {
     if (!rankOk(key)) return '<div class="note" style="margin-top:10px">이 순위는 관리자가 규칙을 게시하면 집계가 시작돼요.</div>';
     var rows = ranked(reporters(list), key).filter(function (r) { return key === 'n' || r[key] > 0; });
     if (limit) rows = rows.slice(0, limit);
     if (!rows.length) return '<div class="meta" style="padding:14px 2px">아직 집계된 기록이 없어요.</div>';
     var unit = key === 'n' ? '편' : (RTABS.filter(function (t) { return t[0] === key; })[0] || [0, 0, ''])[2];
-    return '<ol class="rl">' + rows.map(function (r) { return '<li class="' + (r.rk === 1 ? 'g1' : '') + '"><span class="n">' + r.rk + '</span><a href="#/rank?r=' + encodeURIComponent(r.name) + '"><b>' + esc(r.name) + '</b><small>' + esc(r.grade) + '</small></a><span class="v">' + r[key] + unit + '</span></li>'; }).join('') + '</ol>';
+    function li(r) { return '<li class="' + (r.rk === 1 ? 'g1' : '') + '"><span class="n">' + r.rk + '</span><a href="#/rank?r=' + encodeURIComponent(r.name) + '"><b>' + esc(r.name) + '</b><small>' + esc(r.grade) + '</small></a><span class="v">' + r[key] + unit + '</span></li>'; }
+    if (split && rows.length > split) return '<div class="rcols"><ol class="rl">' + rows.slice(0, split).map(li).join('') + '</ol><ol class="rl">' + rows.slice(split).map(li).join('') + '</ol></div>';
+    return '<ol class="rl">' + rows.map(li).join('') + '</ol>';
   }
   var rtab = 'v';
   function rankBox() {
     var list = applyFilter(news, { y: curQ.y, m: curQ.m });
-    return '<aside class="rbox" id="rbox"><h2>기자단 랭킹 TOP 5</h2><div class="rtabs">' + RTABS.map(function (t) { return '<button type="button" data-rt="' + t[0] + '" class="' + (rtab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' + rankRows(list, rtab, 5) + '<p class="rnote">기자가 쓴 기사들의 조회수·댓글·좋아요를 합쳐서 순위를 매겨요. 같은 컴퓨터나 휴대폰에서는 기사마다 조회수와 좋아요가 한 번만 올라가요.</p><div style="margin-top:10px"><a class="btn" href="#/rank">전체 순위 보기</a></div></aside>';
+    return '<aside class="rbox" id="rbox"><h2>기자단 랭킹 TOP 10</h2><div class="rtabs">' + RTABS.map(function (t) { return '<button type="button" data-rt="' + t[0] + '" class="' + (rtab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' + rankRows(list, rtab, 10, 5) + '<p class="rnote">기자가 쓴 기사들의 조회수·댓글·좋아요를 합쳐서 순위를 매겨요. 같은 컴퓨터나 휴대폰에서는 기사마다 조회수와 좋아요가 한 번만 올라가요.</p><div style="margin-top:10px"><a class="btn" href="#/rank">전체 순위 보기</a></div></aside>';
   }
 
   /* ----- 기사 카드 화면 (홈 · 분야) ----- */
