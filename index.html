@@ -341,10 +341,12 @@
     var s = stats[id] || (stats[id] = { v: 0, l: 0 }); s[field === 'views' ? 'v' : 'l']++;
   }
   /* 같은 컴퓨터·휴대폰(브라우저)에서는 기사마다 조회수 1번, 좋아요 1번만 올라갑니다 */
+  var viewing = {};
   async function recordView(a) {
     if (!ONLINE || admin || !a || a._pv) return;
-    var k = 'qv-v-' + a.id; if (lsGet(k)) return; lsSet(k, '1');
-    try { await bump(a.id, 'views'); a.views = stats[a.id].v; var s = $('#vw'); if (s) s.textContent = '조회 ' + a.views; } catch (e) {}
+    var k = 'qv-v-' + a.id; if (lsGet(k) || viewing[a.id]) return; viewing[a.id] = 1;
+    try { await bump(a.id, 'views'); lsSet(k, '1'); a.views = stats[a.id].v; var s = $('#vw'); if (s) s.textContent = '조회 ' + a.views; } catch (e) { try { console.warn('조회수 기록 실패', e && e.message); } catch (x) {} }
+    viewing[a.id] = 0;
   }
   var liking = false;
   async function likeArticle(a) {
