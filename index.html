@@ -337,7 +337,15 @@
   }
   function withViews(list) { list.forEach(function (a) { var s = stats[a.id] || {}; a.views = s.v || 0; a.likes = s.l || 0; a.cc = cmCount[a.id] || 0; }); return list; }
   async function bump(id, field) {
-    await api(BASE + ':commit?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: [{ update: { name: ROOT + '/' + CONFIG.statsCol + '/' + encodeURIComponent(id), fields: {} }, updateMask: { fieldPaths: [] }, updateTransforms: [{ fieldPath: field, increment: { integerValue: '1' } }] }] }) });
+    var name = ROOT + '/' + CONFIG.statsCol + '/' + encodeURIComponent(id), tf = [{ fieldPath: field, increment: { integerValue: '1' } }];
+    function commit(w) { return api(BASE + ':commit?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: [w] }) }); }
+    var upd = { update: { name: name, fields: {} }, updateMask: { fieldPaths: [] }, updateTransforms: tf };
+    var crt = { update: { name: name, fields: {} }, currentDocument: { exists: false }, updateTransforms: tf };
+    try { await commit(upd); }
+    catch (e) {
+      /* 이 기사의 통계 문서가 아직 없으면(새 글) 새로 만들며 +1 */
+      try { await commit(crt); } catch (e2) { await commit(upd); }
+    }
     var s = stats[id] || (stats[id] = { v: 0, l: 0 }); s[field === 'views' ? 'v' : 'l']++;
   }
   /* 같은 컴퓨터·휴대폰(브라우저)에서는 기사마다 조회수 1번, 좋아요 1번만 올라갑니다 */
