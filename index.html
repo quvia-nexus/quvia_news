@@ -631,6 +631,7 @@
     window.scrollTo(0, 0); document.title = '큐비아 어린이 신문';
     await load(!loaded);
     if (my !== seq) return;
+    if (ONLINE && loaded) withViews(news);
     if (!edition) edition = (editions()[0]) || '';
     var html;
     if (p[0] === 'edit') html = await viewEdit();
